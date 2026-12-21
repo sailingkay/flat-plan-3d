@@ -1,0 +1,15 @@
+{
+  "name": "Sage & Oak｜森綠 · 橡木之居",
+  "short_name": "Sage & Oak",
+  "description": "由一張 2D 平面圖重建的三房雙衛室內概念提案：互動 3D、VR 導覽、師傅圖則與 A4 海報。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#061410",
+  "theme_color": "#061410",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
