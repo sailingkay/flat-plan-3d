@@ -66,8 +66,26 @@
             io.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
       revealEls.forEach((el) => io.observe(el));
+      // Scroll fallback: with fast scrolling or a janky frame, IO can jump past a tall
+      // element; a cheap rect check on scroll guarantees nothing stays hidden.
+      const catchUp = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach((el) => {
+          if (el.classList.contains('is-in')) return;
+          const r = el.getBoundingClientRect();
+          // Anything at or above the fold (including sections already scrolled past)
+          // is revealed — content must never stay hidden when scrolling back up.
+          if (r.top < vh * 0.95) { el.classList.add('is-in'); io.unobserve(el); }
+        });
+      };
+      // Run synchronously on scroll (24 cheap rect reads) so instant jumps, restored
+      // scroll positions or slow frames can never skip an element.
+      window.addEventListener('scroll', catchUp, { passive: true });
+      window.addEventListener('resize', catchUp, { passive: true });
+      window.addEventListener('load', catchUp, { once: true });
+      setTimeout(catchUp, 120);
     }
   }
 

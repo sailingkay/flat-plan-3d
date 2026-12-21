@@ -1,12 +1,13 @@
 {
  "project": "平面方案｜Sage & Oak 森綠 · 橡木之居",
- "revision": "R0 · 2026-12-21 · 概念協調版",
- "disclaimer": "概念機電協調點位，不是施工圖或已批准設計；所有點位、容量、風管、水電及冷媒路由須由持牌承辦商現場核實。",
+ "revision": "R1 · 2026-12-21 · 設計修訂版（次臥二衣櫃牆／地台／趟門；次臥一上下格床）",
+ "code_revision": "R1",
+ "disclaimer": "概念機電協調點位，不是施工圖或已批准設計；R1 已按次臥二衣櫃牆/+220mm地台/新趟門及次臥一上下格床修訂。所有點位、容量、風管、水電及冷媒路由須由持牌承辦商現場核實。",
  "coordinate_system": {
   "units": "mm",
   "x": "plan x to right/east",
   "y": "plan y upward/north",
-  "z": "height above finished floor (AFFL)"
+  "z": "absolute height above main floor finished floor level FFL0 (mm); bedroom2 platform +220 mm already added to its points"
  },
  "category_labels": {
   "power": "電制",
@@ -252,9 +253,9 @@
    "room": "次臥二",
    "x": 315,
    "y": 6910,
-   "z": 250,
+   "z": 470,
    "circuit": "P4",
-   "label": "灣窗書檯低置（檯下檢修孔）"
+   "label": "地台書檯低置（地台面+250；訂造書檯／地台側板開孔，非玻璃面）"
   },
   {
    "category": "power",
@@ -263,9 +264,9 @@
    "room": "次臥二",
    "x": 1571.4,
    "y": 6310,
-   "z": 700,
+   "z": 920,
    "circuit": "P4",
-   "label": "床頭壁龕／床頭燈"
+   "label": "床頭壁龕／床頭燈（地台面+700；較主層高220）"
   },
   {
    "category": "power",
@@ -274,9 +275,9 @@
    "room": "次臥二",
    "x": 3220,
    "y": 6365,
-   "z": 700,
+   "z": 920,
    "circuit": "P4",
-   "label": "南牆高置備用／抽濕機／風扇"
+   "label": "南牆高置備用／抽濕機／風扇（地台面+700）"
   },
   {
    "category": "power",
@@ -455,6 +456,17 @@
   },
   {
    "category": "switch",
+   "id": "S08",
+   "kind": "switch",
+   "room": "次臥二",
+   "x": 3323.0,
+   "y": 7325.0,
+   "z": 1420,
+   "label": "Z11 次臥二主燈／地台燈槽（L4）；裝於新趟門內側橡木固定屏板，地台面+1200",
+   "plate": "2 gang（1 dimmer + 1-way）"
+  },
+  {
+   "category": "switch",
    "id": "S09",
    "kind": "switch",
    "room": "公衛門外",
@@ -559,9 +571,9 @@
    "room": "次臥二",
    "x": 295,
    "y": 7140,
-   "z": 300,
+   "z": 520,
    "port": 7,
-   "label": "灣窗書檯網絡點（窗台飾面／書檯背板開孔）"
+   "label": "地台書檯網絡點（地台面+300；由訂造書檯／地台側板開孔，非玻璃面）"
   },
   {
    "category": "data",
@@ -678,7 +690,7 @@
    "y": 6275.0,
    "z": 2390.0,
    "system": "ODU-02",
-   "label": "0.75 HP 壁掛室內機（南牆壁掛（高牆））；向北吹越地台床；導風向上，避開床位及矮櫃。"
+   "label": "0.75 HP 壁掛室內機（南牆壁掛（高牆））；向北吹越+220 mm地台床位；導風向上，避開上格視線、床頭及新到頂衣櫃門。"
   },
   {
    "category": "airflow",

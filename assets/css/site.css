@@ -970,6 +970,60 @@ button.shot__frame { cursor: zoom-in; }
 .still-band__text blockquote em { font-family: var(--font-display); font-style: italic; color: var(--gold-bright); font-weight: 500; }
 .still-band__text cite { display: block; margin-top: 1rem; font-style: normal; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ivory-faint); }
 
+/* ---------- R1 design revision band ---------- */
+.r1-section {
+  background:
+    radial-gradient(58rem 30rem at 100% 0%, rgba(201, 161, 109, 0.2), transparent 70%),
+    linear-gradient(180deg, #efe5d1 0%, #e9dcc4 55%, #e4d5ba 100%);
+  border-top: 1px solid var(--line-paper);
+}
+.r1-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); align-items: stretch; }
+.r1-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 252, 244, 0.66);
+  border: 1px solid rgba(16, 37, 30, 0.13);
+  box-shadow: 0 1.6rem 3rem -2rem rgba(35, 28, 18, 0.38);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease, border-color 0.3s ease;
+}
+.r1-card:hover { transform: translateY(-5px); border-color: rgba(16, 37, 30, 0.26); box-shadow: 0 2.2rem 3.6rem -2rem rgba(35, 28, 18, 0.46); }
+.r1-card__img { position: relative; aspect-ratio: 960 / 716; overflow: hidden; background: #d9c7ad; }
+.r1-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out); }
+.r1-card:hover .r1-card__img img { transform: scale(1.035); }
+.r1-card__tag {
+  position: absolute; top: 0.85rem; left: 0.85rem;
+  padding: 0.32rem 0.7rem; border-radius: 999px;
+  background: rgba(6, 20, 16, 0.82); border: 1px solid rgba(217, 185, 120, 0.34);
+  color: var(--gold-bright); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.35;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.r1-card__body { display: flex; flex-direction: column; gap: 0.58rem; padding: 1.15rem 1.25rem 1.3rem; flex: 1; }
+.r1-card__body h3 { font-family: var(--font-serif-zh); font-weight: 600; font-size: 1.12rem; letter-spacing: 0.08em; color: var(--ink); line-height: 1.5; }
+.r1-card__body h3 small { display: block; margin-top: 0.16rem; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 0.86rem; letter-spacing: 0.02em; color: var(--gold-ink); }
+.r1-card__body p { font-size: 0.85rem; line-height: 1.9; color: var(--ink-soft); letter-spacing: 0.015em; }
+.r1-spec { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-top: auto; padding-top: 0.55rem; }
+.r1-spec span {
+  display: inline-flex; align-items: baseline; gap: 0.34rem;
+  padding: 0.28rem 0.6rem; border-radius: 999px;
+  border: 1px solid rgba(16, 37, 30, 0.14); background: rgba(255, 252, 244, 0.58);
+  font-size: 0.7rem; letter-spacing: 0.03em; color: var(--ink-soft); line-height: 1.45;
+}
+.r1-spec b { font-family: var(--font-display); font-weight: 500; font-size: 0.88rem; color: var(--forest-700); letter-spacing: 0.01em; }
+.r1-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2.2rem); padding-top: 1.2rem; border-top: 1px solid var(--line-paper);
+  font-size: 0.8rem; line-height: 1.8; color: var(--ink-soft);
+}
+.r1-foot strong { font-family: var(--font-serif-zh); font-weight: 600; letter-spacing: 0.08em; color: var(--ink); }
+.r1-badge {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.3rem 0.78rem; border-radius: 999px;
+  background: var(--forest-800); color: var(--ivory);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.45; white-space: nowrap;
+}
+.r1-badge b { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 0.92rem; color: var(--gold-bright); letter-spacing: 0.02em; }
+.hero__desc strong { color: var(--gold-bright); font-weight: 500; }
+
 /* ---------- Plan index ---------- */
 .plan-layout {
   display: grid;
@@ -1012,6 +1066,7 @@ button.shot__frame { cursor: zoom-in; }
 .keyplan { width: 100%; height: auto; overflow: visible; }
 .keyplan .kp-n { font-family: var(--font-display); font-style: italic; font-size: 15px; fill: var(--gold); }
 .keyplan .kp-scale { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; fill: rgba(246, 236, 214, 0.55); }
+.keyplan .kp-joinery { font-family: var(--font-serif-zh); font-weight: 600; font-size: 11px; letter-spacing: 0.14em; fill: #f3d9a6; paint-order: stroke; stroke: rgba(6, 20, 16, 0.85); stroke-width: 3.2px; stroke-linejoin: round; }
 .plan-room { cursor: pointer; outline: none; }
 .plan-room__pin { transition: transform 0.35s var(--ease-out), fill 0.25s ease; transform-box: fill-box; transform-origin: center; }
 .plan-room__halo { opacity: 0; transition: opacity 0.3s ease, transform 0.4s var(--ease-out); transform-box: fill-box; transform-origin: center; }
@@ -1675,6 +1730,8 @@ dialog.lightbox[data-light-dismiss] .lightbox__bar, dialog.lightbox[data-light-d
 }
 @media (max-width: 860px) {
   :root { --header-h: 4.25rem; }
+  .r1-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r1-card:last-child { grid-column: 1 / -1; }
   .brand__mark { width: 2.3rem; height: 2.3rem; }
   .brand__name { font-size: 1.26rem; }
   .brand__zh { font-size: 0.6rem; letter-spacing: 0.26em; margin-top: 0.36rem; }
@@ -1704,6 +1761,8 @@ dialog.lightbox[data-light-dismiss] .lightbox__bar, dialog.lightbox[data-light-d
 }
 @media (max-width: 640px) {
   body { font-size: 0.97rem; }
+  .r1-grid { grid-template-columns: 1fr; }
+  .r1-card:last-child { grid-column: auto; }
   .brand__zh { display: none; }
   .brand__name { font-size: 1.22rem; }
   .hero__title { font-size: clamp(3.35rem, 17.5vw, 5.6rem); }
