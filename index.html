@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
@@ -307,7 +307,7 @@
 
       <div class="gallery__grid">
         <figure class="shot" data-reveal>
-          <button class="shot__frame" type="button" data-dialog-open="sheet-dialog" aria-label="放大查看 3D 俯視圖">
+<button class="shot__frame" type="button" data-dialog-open="top-dialog" aria-label="放大查看 3D 俯視圖">
             <img src="assets/img/top-view.webp" width="900" height="1215" alt="R3 精修版正俯視 3D 渲染：按 2,500 mm 結構樓底假設精修的三間睡房（次臥一超矮橡木上下格床、次臥二榻榻米地台與衣櫃身 2,400 mm 的衣櫃間房牆）、兩個浴室、開放式客飯廳與廚房的傢俬佈局一覽無遺。" loading="lazy" decoding="async">
             <span class="shot__pill">01 · Top View</span>
             <span class="shot__zoom" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
@@ -815,6 +815,19 @@
 </footer>
 
 <!-- Lightbox dialogs (native <dialog>, light dismiss + Esc) -->
+<dialog class="lightbox" id="top-dialog" closedby="any" aria-labelledby="top-dialog-title">
+<div class="lightbox__bar">
+<div class="lightbox__title"><h2 id="top-dialog-title">俯視 3D 渲染 · R3</h2><span>Blender Cycles · 1600 × 2160</span></div>
+<button class="lightbox__close" type="button" data-dialog-close aria-label="關閉俯視渲染預覽">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>關閉</span>
+</button>
+</div>
+<div class="lightbox__body">
+<img src="assets/img/top-view-lg.webp" width="1600" height="2160" alt="R3 精修版正俯視 3D 渲染放大圖：按 2,500 mm 結構樓底假設精修的三間睡房、雙衛、開放式客飯廳與廚房；次臥一可見超矮橡木上下格床，次臥二可見榻榻米地台、衣櫃身 2,400 mm 加現場裁切頂封板及降低至 962 mm 的書檯。" decoding="async">
+<div class="lightbox__cap"><span>R3 精修版 · 同一份 Blender 模型以 Cycles 渲染 · 1600 × 2160 px · 概念視覺化，非施工依據</span></div>
+</div>
+</dialog>
+
 <dialog class="lightbox" id="poster-dialog" closedby="any" aria-labelledby="poster-dialog-title">
   <div class="lightbox__bar">
     <div class="lightbox__title"><h2 id="poster-dialog-title">概念海報 · R3</h2><span>Sage &amp; Oak · A4 300 dpi</span></div>
@@ -856,7 +869,7 @@
     </button>
   </div>
   <div class="lightbox__body">
-    <img src="assets/img/south-aerial.webp" width="900" height="1134" alt="南向鳥瞰渲染：由南向北，灣窗、客廳、餐廚與三間睡房的動線依次展開。" loading="lazy" decoding="async">
+<img src="assets/img/south-aerial-lg.webp" width="1600" height="2016" alt="R3 精修版南向鳥瞰渲染放大圖：由南向北，灣窗、客廳、餐廚、衣櫃身 2,400 mm＋裁切頂封板的衣櫃間房牆與三間睡房的動線依次展開。" decoding="async">
     <div class="lightbox__cap"><span>概念視覺化 · 非施工依據</span></div>
   </div>
 </dialog>
