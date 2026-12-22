@@ -24,19 +24,19 @@ const railRoom = $('#rail-room-text');
 /* ------------------------------------------------------------------ data */
 const ROOM_INFO = {
   foyer: { zh: '玄關', en: 'Entry Foyer', view: 'entry', anchor: [4.62, 1.25, -11.32], tagline: '淺橡木鞋櫃 · 藤編地墊 · 乾花與小燈', desc: '推門而入，淺橡木鞋櫃與藤編地墊把城市留在門外；一抹乾花與暖黃小燈，是回家的第一道問候。' },
-  living: { zh: '客廳', en: 'Living Room', view: 'living', anchor: [3.02, 1.3, -9.74], tagline: '森林綠梳化 · 胡桃木格柵背牆 · 琴葉榕', desc: '森林綠天鵝絨梳化背靠 R1 新造的胡桃木格柵衣櫃間房牆，胡桃木茶几與燕麥色地毯圍出柔軟的核心；琴葉榕在窗邊接住午後的日光。' },
+  living: { zh: '客廳', en: 'Living Room', view: 'living', anchor: [3.02, 1.3, -9.74], tagline: '森林綠梳化 · 胡桃木格柵背牆 · 琴葉榕', desc: '森林綠天鵝絨梳化背靠胡桃木格柵衣櫃間房牆（R2 按 2,500 mm 樓底收至 2,455 mm），胡桃木茶几與燕麥色地毯圍出柔軟的核心；琴葉榕在窗邊接住午後的日光。' },
   dining: { zh: '餐廳', en: 'Dining Room', view: 'dining', anchor: [5.50, 1.3, -8.74], tagline: '胡桃木餐桌 · 赤陶皮餐椅 · 卡座', desc: '胡桃木餐桌配赤陶皮餐椅，卡座沿牆而設；黃銅燭台與橄欖枝，把每一頓飯都變成小小的儀式。' },
   kitchen: { zh: '廚房', en: 'Kitchen', view: 'kitchen', anchor: [5.92, 1.08, -6.32], tagline: '鼠尾草綠櫥櫃 · 石英石檯面 · 黃銅龍頭', desc: '鼠尾草綠櫥櫃收納於三面石英石檯面之間，黃銅水龍頭與嵌入式雪櫃，讓狹長的廚房依然從容有序。' },
   master: { zh: '主臥', en: 'Master Bedroom', view: 'master', anchor: [2.35, 1.32, -2.62], tagline: '懸浮胡桃木床 · 木格柵衣櫃 · 灣窗書桌', desc: '1.5 米懸浮胡桃木床配燕麥與赤陶床品，木格柵衣櫃沿牆展開；灣窗書桌與落地燈，是閱讀與工作的安靜一隅。' },
-  bed1: { zh: '次臥一', en: 'Bedroom One', view: 'bed1', anchor: [1.85, 1.32, -5.35], tagline: 'R1 橡木上下格床 · 南側木梯 · 西窗書桌', desc: 'R1 換上自然橡木上下格床：上層有護欄、下層霧綠被褥、上層燕麥色床品，木梯靠南側；西窗書桌與淺橡木衣櫃留在原位。' },
-  bed2: { zh: '次臥二', en: 'Bedroom Two', view: 'bed2', anchor: [2.20, 1.32, -7.15], tagline: 'R1 +220 mm 榻榻米地台 · 衣櫃間房牆 · 橡木趟門', desc: 'R1 把次臥二抬升 +220 mm：五塊榻榻米、低矮 futon 床與升高書檯置於地台上；到頂衣櫃牆客廳面是胡桃木格柵、睡房面是五扇橡木格柵櫃門，新造實木趟門打開時停靠走廊。' },
+  bed1: { zh: '次臥一', en: 'Bedroom One', view: 'bed1', anchor: [1.85, 1.32, -5.35], tagline: 'R2 上下格床 · 下層褥面 +395 · 上層 +1,520 · 六級木梯', desc: 'R2 按 2,500 mm 樓底全面降低的自然橡木上下格床：下層床架 z0.060–0.205、薄褥頂 +395 mm；上層承托板 z1.240–1.320、薄褥頂 +1,520 mm；護欄頂 +1,760 mm，六級木梯在南側。上層褥面至天花約 980 mm、下層褥面至上層床板底約 845 mm；FCU-03 裝於南牆高位，距床南緣約 1.36 m。' },
+  bed2: { zh: '次臥二', en: 'Bedroom Two', view: 'bed2', anchor: [2.20, 1.32, -7.15], tagline: 'R2 衣櫃牆 2,455 mm · 趟門葉 2,316 mm · +220 mm 榻榻米地台', desc: 'R2 把衣櫃間房牆主體降至 2,455 mm（離 2,500 mm 天花約 45 mm 收口），客廳面胡桃木格柵、睡房面五扇橡木格柵櫃門；趟門葉降至 2,316 mm、古銅路軌 z2.365–2.410。地台 +220 mm 上五塊榻榻米、低 futon 與升高書檯不變，E21 地台電位升至絕對 540 mm。' },
   pbath: { zh: '公衛', en: 'Guest Bath', view: 'pbath', anchor: [4.87, 1.38, -4.62], tagline: '水磨石 · 古銅頂噴花灑 · 洞石檯面', desc: '暖灰水磨石鋪陳淋浴間，古銅色的頂噴花灑與圓鏡，在米白洞石檯面旁構成一處俐落的日常風景。' },
   mbath: { zh: '主衛', en: 'Ensuite Bath', view: 'mbath', anchor: [4.88, 1.38, -2.36], tagline: '玻璃屏風 · 黃銅花灑 · 柚木長凳', desc: '主衛以玻璃屏風分出淋浴區，黃銅花灑與柚木長凳延續自然的溫度；蝴蝶蘭在洗手台旁靜靜盛開。' },
 };
 const VIEWS = {
   overview: { zh: '鳥瞰全屋', pos: [-4.7, 13.6, 7.4], target: [3.55, 0.25, -5.85], fov: 31, chip: true },
   top: { zh: '俯視全屋', pos: [3.66, 25.0, -5.2], target: [3.66, 0.0, -5.95], fov: 30, chip: true },
-  // R1: view across the futon, raised desk and fluted wardrobe fronts of bedroom two
+  // R2: view across the futon, raised desk and fluted wardrobe fronts of bedroom two
   living: { zh: '客廳', room: 'living', pos: [4.08, 1.52, -9.60], target: [2.2, 0.95, -9.0], fov: 64, chip: true },
   dining: { zh: '餐廳', room: 'dining', pos: [6.38, 1.52, -9.72], target: [5.25, 0.95, -8.35], fov: 64, chip: true },
   kitchen: { zh: '廚房', room: 'kitchen', pos: [4.92, 1.52, -6.30], target: [6.6, 0.95, -6.30], fov: 66, chip: true },
@@ -177,7 +177,7 @@ function onCanvasKey(e) {
 
 /* ------------------------------------------------------------------ load model */
 function classify(name) {
-  if (/^(牆體_|窗_|隔斷_)/.test(name)) return 'envelope'; // R1: joinery (衣櫃間房牆_, 趟門_, 上下格床_) falls through to interiors
+  if (/^(牆體_|窗_|隔斷_)/.test(name)) return 'envelope'; // R2: joinery (衣櫃間房牆_, 趟門_, 上下格床_) falls through to interiors
   if (/^門_/.test(name)) return 'doors';
   if (/^(地台_|地坪_|基座_)/.test(name)) return 'floor';
   return 'interiors';
@@ -290,7 +290,7 @@ function updateRailRoom(viewName) {
   } else if (viewName === 'top') {
     railRoom.innerHTML = '<b>俯視全屋</b><span>由正上方閱讀三房、雙衛、客飯廳與廚房的編排；北向朝上。</span>';
   } else {
-    railRoom.innerHTML = '<b>鳥瞰全屋</b><span>三房 · 雙衛 · 約 60.5 m² 室內淨面積（圖面估算）· R1</span>';
+  railRoom.innerHTML = '<b>鳥瞰全屋</b><span>三房 · 雙衛 · 約 60.5 m² 室內淨面積（圖面估算）· R2 樓底 2,500 修正版</span>';
   }
 }
 
