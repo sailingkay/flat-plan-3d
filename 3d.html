@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>互動 3D 模型｜Sage &amp; Oak｜森綠 · 橡木之居</title>
-  <meta name="description" content="轉動 Sage &amp; Oak 森綠 · 橡木之居的完整 3D 概念模型：鳥瞰、俯視、客廳、餐廳、廚房、主臥與玄關視角，圖層開關、牆體透視與 67 個 R3 MEP 機電點位疊加。R3 精修版：結構樓底 2,500 假設、浴室假天花 2,250、FCU 再降至 z2,030–2,330、AP 2,440 條件式明裝；上下格床下層褥面 +350、上層名義 +1,420（上限 ≤120 mm）、衣櫃身 2,400＋現場裁切頂封板、書檯 962、趟門內嵌暗拉手；待現場雷射覆尺。">
+  <meta name="description" content="轉動 Sage &amp; Oak 森綠 · 橡木之居的完整 3D 概念模型：鳥瞰、俯視、客廳、餐廳、廚房、主臥、主衛與玄關視角，圖層開關、牆體透視與 69 個 R4 MEP 機電點位疊加。R4 主廁電動清洗坐廁 provision：暖座／溫水清洗／暖風（代表幾何）；E32 防水 13A 插座、D4 16A RCBO 獨立回路、BW-01 食水支路／防回流；FCU z2,030–2,330、上下格床 +350／+1,420（≤120 mm）等 R3 全部沿用；型號、尺寸、水電待定。">
   <meta name="theme-color" content="#061410">
   <meta property="og:title" content="互動 3D 模型｜Sage &amp; Oak">
   <meta property="og:image" content="assets/img/hero-aerial.webp">
@@ -66,7 +66,7 @@
         <div class="stage__shade" aria-hidden="true"></div>
 
         <div class="stage__top">
-          <span class="stage__pin"><i aria-hidden="true"></i>平面方案 3D 模型 · R3 精修版 · 無屋頂</span>
+          <span class="stage__pin"><i aria-hidden="true"></i>平面方案 3D 模型 · R4 · 主廁電動清洗坐廁 provision · 無屋頂</span>
           <div class="stage__tools">
             <button class="icon-btn" type="button" id="btn-auto" aria-pressed="false" title="自動環繞鳥瞰視角">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg><span>自動旋轉</span>
@@ -89,7 +89,7 @@
           <p class="loader__label">Preparing the room · 正在佈置空間</p>
           <p class="loader__pct"><span id="load-pct">0</span><small>%</small></p>
           <div class="loader__track" role="progressbar" aria-label="模型載入進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="load-track"><i id="load-bar"></i></div>
-          <p class="loader__hint" id="load-hint">7.6 MB GLB · 2,062 個網格 · 70 種材質 · R3 精修版</p>
+          <p class="loader__hint" id="load-hint">7.7 MB GLB · 2,074 個網格 · 70 種材質 · R4 主廁清洗座蓋</p>
         </div>
 
         <div class="stage__error" id="error" role="alert" hidden>
@@ -154,7 +154,7 @@
 
       <section class="rail-block" id="mep-block" aria-labelledby="rail-mep" hidden>
         <header><h2 id="rail-mep">MEP 機電疊加</h2><span id="mep-rev">概念點位</span></header>
-        <p class="rail-note">R3 同步的 67 個協調點位（開關 11 個；全部 z ≤ 2,450 mm），以顏色分類；預設全部關閉。R3 把 EF-01／EF-02 移至浴室假天花完成面 z2,250、FCU 再降至 z2,030–2,330；AP 維持 z2,440 但只限無全假天花位置明裝。建議配搭「俯視」或「鳥瞰」觀看。</p>
+        <p class="rail-note">R4 同步的 69 個協調點位（電制 33、開關 11、網口／AP 9、水機／食水 4、冷氣 6、通風 6），以顏色分類；預設全部關閉。R4 新增主廁 <strong>E32</strong> 防水插座與 <strong>BW-01</strong> 食水支路標記；FCU z2,030–2,330、EF z2,250、AP z2,440 條件式全部沿用 R3。建議配搭「俯視」或「鳥瞰」觀看。</p>
         <div class="mep-chips" id="mep-chips" role="group" aria-label="MEP 類別"></div>
         <p class="rail-note rail-note--fine" id="mep-disclaimer"></p>
         <a class="text-link" href="drawings.html">對照師傅圖則 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -162,9 +162,9 @@
 
       <section class="rail-block" aria-labelledby="rail-room">
         <header><h2 id="rail-room">目前空間</h2><span>Room</span></header>
-        <p class="rail-room" id="rail-room-text"><b>鳥瞰全屋</b><span>三房 · 雙衛 · 約 60.5 m² 室內淨面積（圖面估算）· R3 精修版</span></p>
+        <p class="rail-room" id="rail-room-text"><b>鳥瞰全屋</b><span>三房 · 雙衛 · 約 60.5 m² 室內淨面積（圖面估算）· R4 主廁電動清洗坐廁 provision</span></p>
       </section>
-      <p class="rail-fine">概念視覺化，並非施工或報價依據。R3 精修版：結構樓底 2,500 mm 為假設、浴室假天花 2,250 mm 為暫定，FCU 上方樑底、衣櫃最矮天花與人體工學校準仍待現場雷射覆尺、天花分層及承辦商確認。模型由 2D 圖則重建，物料與燈光均為設計假設。GLB 內無相機、燈光與屋頂，讓光線與視線自由進出。</p>
+      <p class="rail-fine">概念視覺化，並非施工或報價依據。R4 主廁電動清洗座蓋只屬 representative provision，不是任何品牌型號施工圖；型號、座圈尺寸、鉸鏈孔距、瓷盆兼容、電力、水壓及實際預算全部待現場覆尺、持牌電工／水喉匠及供應商確認；確認前不可訂購、鑽孔或封牆。R3 結構樓底 2,500 假設、浴室假天花 2,250 暫定、FCU 上方樑底與衣櫃最矮天花同待覆尺。</p>
     </aside>
   </div>
 
@@ -201,7 +201,7 @@
       <div class="footer__meta">
         <b>WebGL · WebXR</b>
         <span>R3 · THREE.JS r187 · LOCAL VENDOR</span>
-        <span>R3 · 精修版 · GLB 7.6 MB · 2,062 NODES · 70 MATERIALS</span>
+        <span>R4 · 主廁電動清洗坐廁 provision · GLB 7.7 MB · 2,074 NODES · 70 MATERIALS</span>
       </div>
     </div>
     <div class="footer__pipeline" aria-label="製作流程">
