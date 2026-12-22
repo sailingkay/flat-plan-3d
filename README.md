@@ -1,123 +1,81 @@
-# Sage & Oak｜森綠 · 橡木之居 — 靜態網站（R2 樓底 2,500 修正版）
+# Sage & Oak｜森綠 · 橡木之居 — 靜態網站（R3 · 2026-12-22 精修版）
 
-由一張 2D 平面圖（`平面方案.dwg`）重建的室內概念提案：三房 · 雙衛 · 約 60.5 m² 室內淨面積（圖面估算）。`site/` 是完整、無 build step 的靜態網站，可直接發佈到 GitHub Pages project path（例如 `https://sailingkay.github.io/flat-plan-3d/`）；所有 URL 均為相對路徑，無外部 CDN、無追蹤、無 server API。
+由一張 2D 平面圖（`平面方案.dwg`）重建的室內概念提案：三房 · 雙衛 · 約 60.5 m² 室內淨面積（圖面估算）。`site/` 是完整、無 build step 的靜態網站，可直接發佈到 GitHub Pages project path；所有 URL 均為相對路徑，無外部 CDN、無追蹤、無 server API。
 
-> **R2 · 2026-12-22 · 樓底 2,500 修正版（待現場雷射覆尺）**：恒順園 9D 專案主檔（2026-12-13 業主＋BD 圖則）確認實際樓底為 **2,500 mm**（8.2 呎），R1 沿用的 2.70 m 假設已廢除。R2 把衣櫃間房牆、趟門、上下格床、冷氣 FCU、AP／排氣扇與 E21 地台電位全部下調或修正；平面、傢俬腳印與 60.5 m² 面積不變。**R2 屬桌面修訂，未經現場雷射覆尺 4 點、天花樑底及承辦商確認前，不可落單或開工。**
+> **R3 · 2026-12-22 · 精修版（待現場雷射覆尺）**：依最新 review 回饋，R3 把「結構樓底 2,500 mm」與「完成假天花」分開處理——浴室鋁假天花暫定 z2,250 藏排氣管；AP-01／AP-02 維持 z2,440 但只限無全假天花位置貼結構板底明裝；FCU-01～04 再降 30 mm 至 z2,030–2,330。人體工學與收口：次臥一超矮床架、下層褥面 +350 mm、上層名義 +1,420 mm（**床褥上限 ≤120 mm**）、有效護欄名義 340／最大褥時 ≥320 mm；次臥二衣櫃身 2,400 mm＋**現場裁切胡桃木頂封板 50–100 mm**、書檯 962 mm、趟門改**內嵌暗古銅凹槽拉手**（連格柵只凸約 4 mm、相對葉面約 13 mm，取消 R2 凸出 36 mm 長桿）。GLB 7,602,560 bytes、2,062 網格、70 材質。
 >
-> R1（2026-12-21）室內設計修訂仍然有效：次臥二拆去舊玻璃隔斷，改為衣櫃間房牆（客廳面胡桃木格柵背牆／睡房面五扇橡木格柵櫃門）、+220 mm 榻榻米地台（5 塊榻榻米、低 futon、升高書檯）與停靠走廊的實木橡木趟門；次臥一改為自然橡木上下格床（護欄、南側六級木梯）。
+> **歷史**：R0（2026-12-21）初次概念協調 → R1（2026-12-21）次臥二拆玻璃隔斷／衣櫃間房牆＋+220 mm 榻榻米地台＋趟門、次臥一上下格床 → R2（2026-12-22）樓底由 2.70 m 假設更正為 2,500 mm（衣櫃 2,455、下層褥面 395、上層 1,520、FCU 2,060–2,360、EF 2,440 等，R2 檢討表／R2 說明保留於 downloads 作歷史） → **R3（2026-12-22）本頁現行版：天花分層＋人體工學＋收口精修**。
 >
-> 概念視覺化，並非施工圖、報價或銷售依據。原始 DWG 保持不變；牆高、物料、燈光、機電點位均為設計假設。
->
-> **05 原圖則（2026-12-22 新增）**：依用戶明確指示「放上github page, 05 原圖則」，把 `output/08_原圖則/` 的第三方原件參考存檔加入成為第五個頂層頁面 `originals.html`（導覽列 01–05）。此為來源存檔，**不是 R3 設計**，也不代表 R2 曾被修改。
+> 概念視覺化，並非施工圖、報價或銷售依據。原始 DWG 保持不變；牆高、物料、燈光、機電點位均為設計假設。**R3 屬桌面精修，待現場雷射覆尺、天花分層、樑底及承辦商確認，未確認不可落單、訂造或開工。**
 
-## R2 數字一覽
+## R3 數字一覽（mm，主層完成地面 FFL0 起計之絕對高度）
 
-| 項目 | R2 修正值 | 備註 |
+| 項目 | R3 現行值 | 備註 |
 |---|---|---|
-| 樓底 | **2,500 mm** | 依專案主檔；待現場雷射覆尺 4 點、樑底確認 |
-| 衣櫃間房牆 | 主體最高 **2,455 mm**（頂線 z2,405–2,455；線帽 2,670–2,705 已下調） | 離天花約 45 mm shadow gap／填縫收口；橡木櫃門頂 2,385；不是結構牆 |
-| 趟門 | 葉扇高 **2,316 mm**（z32–2,348）；古銅路軌 **z2,365–2,410** | 打開時停泊走廊牆（x≈3.604–3.650、y≈5.40–6.34 m）；走廊局部淨闊約 828 mm；固定屏板頂 2,500、上門楣底 2,370 |
-| 次臥一上下格床 | 下層床架 z0.060–0.205、薄褥頂 **+395 mm**；上層承托板 z1.240–1.320、薄褥頂 **+1,520 mm**；護欄頂 **+1,760 mm**；六級木梯 z0.220–1.240 | 上層褥面至天花約 **980 mm**；下層褥面至上層床板底約 **845 mm**；外框約 1,962 W × 1,085 D mm；床品實際厚度須覆核 |
-| 冷氣 FCU-01～04 | 全部降至 **z2,060–2,360**（FCU-01 2,060–2,360、FCU-02 2,060–2,350、FCU-03 2,060–2,345、FCU-04 2,060–2,330） | 頂部離天花約 140–170 mm；FCU-03 裝於次臥一**南牆高位，距床南緣約 1.36 m，不在床頭／護欄正上方**；FCU-04 向北越過床位，避開枕頭、床頭、衣櫃線帽 |
-| 天花設備 | AP-01／AP-02、EF-01／EF-02 機身底部 **z2,440 mm** | 全部 67 個 MEP 點位 z ≤ 2,450 mm |
-| 次臥二地台電位 | **E21 絕對 540 mm**（地台面 +320／榻榻米面 +308，較 R1 +70 mm）；E22／E23 920；S08 1,420；D06 520 | 地台 +220 mm 不變；E21 在書檯側板，不在床褥後 |
-| 面積／模型 | 約 60.5 m²；GLB 7,569,028 bytes（≈7.6 MB）、2,064 節點／網格、70 材質 | 圖層 64 / 48 / 1,574 / 378 = 2,064；碰撞沿用 62 點室內多邊形＋28 個腳印 |
+| 結構樓底／完成天花 | 結構板底 **2,500**（假設）；**浴室鋁假天花完成面 z2,250（暫定）** | 離板底約 250 mm 藏管層。Ø150 保溫排氣管外徑約 170–180 mm＋吊碼、鋁龍骨、轉彎約 230–250 mm，屬緊湊；風機／管件／檢修口要求更高時天花再低或改管。**EF-01／EF-02 由 R2 的 2,440 改為 z2,250（完成面）** |
+| AP-01／AP-02 | **2,440**（機身底部；離板底約 60 mm） | **只限無全假天花／燈槽／跌級／管槽**的客飯廳／走廊位置，薄身明裝貼結構板底；若做假天花／窗簾盒／冷氣槽，須移出、明裝於完成面以下或改用有檢修口的嵌入式型號，**不可封死於夾層** |
+| FCU-01～04 | **z2,030–2,330**（FCU-01 2,030–2,330；FCU-02 2,030–2,320；FCU-03 2,030–2,315；FCU-04 2,030–2,300） | 由 R2 再下調 30 mm；機頂至 2,500 假設平板底幾何淨距約 **170／180／185／200 mm**，**不是通風保證**。逐機實測上方樑底／窗簾盒／跌級／冷媒管槽，並滿足所選型號手冊的回風、拆洗濾網及維修淨空；不足則降機、移位或改局部天花。FCU-03 沿用 R2 南牆高位、距上下格床南緣約 **1.36 m**，不在床頭／護欄正上方，本輪只再下調 30 mm，不是新移；FCU-04 避開枕頭、床頭、新衣櫃線帽 |
+| 次臥一超矮橡木上下格床 | 下層床架 **z0.035–0.160**（踢腳 z0.004–0.042、抽屜面 z0.050–0.138、黃銅拉鈕中心 z0.094）；薄褥 z0.160–0.350 → 下層褥面名義 **+350 mm**；上層承托板 z1.240–1.320；上層薄褥 100 mm（z1.320–1.420）→ 名義 **+1,420 mm**；護欄頂 **+1,760 mm**；木梯六級 z0.220–1.240、側軌頂 1,760 | **床褥上限 ≤120 mm → 上層褥面 ≤+1,440 mm；不可用厚彈簧床褥**。有效護欄名義 **340 mm**、最大 120 mm 褥時 **≥320 mm**。下層褥面至上層板底淨空 **890 mm**（R2 845）；名義上層褥面至 2,500 結構樓底淨空 **1,080 mm**。實際床品厚度訂購前覆核；承重／防翻倒由製造商或訂造圖核算 |
+| 次臥二衣櫃間房牆 | 櫃身 z0.025–2.370、胡桃木線帽 z2.350–2.400、櫃身／線帽頂 **2,400 mm**；五扇橡木櫃門頂 **2.330**；客廳格柵頂 **2.330**、睡房格柵頂 **2.313**；另設 **現場裁切胡桃木頂封板 50–100 mm**（`衣櫃間房牆_現場裁切頂封板_50至100mm`，名義延伸 z2.398–2.500） | 按現場多點雷射**最矮天花**裁切、填縫收口。**如最矮點 <2,450 mm（櫃身 2,400＋最少 50）即 HOLD 衣櫃設計**；不可硬切櫃體或削天花。衣櫃牆屬訂造傢俬非結構牆 |
+| 次臥二書檯／地台電位 | 書檯面絕對 **962 mm**（離地台板 +742／榻榻米面 +730，落入標準 720–750；R2 為 993，全組降至 31 mm）；地台 +220 mm 不變；**E21 540**（地台板 +320／榻榻米 +308，低於檯面 422）；E22／E23 920、D06 520（低於檯面 442）、S08 1,420 不變 | E21 在書檯／地台側板開孔，非玻璃、非床褥後 |
+| 次臥二趟門 | 葉扇高 **2,316 mm**（z0.032–2.348）；古銅路軌 **z2.365–2.410**；固定屏板頂 2,500、上門楣底 2,370；停泊走廊牆（x≈3.604–3.650、y≈5.40–6.34 m），走廊局部淨闊約 **828 mm** | R3 取消凸出長黃銅桿及四粒外露拉手座，改**內嵌暗古銅凹槽拉手**（`趟門_次臥二_內嵌暗拉手_古銅倒角框`＋`_陰影凹槽`）：拉手連格柵只凸約 **4 mm**、相對葉面約 **13 mm**（R2 長桿凸出 36 mm），減少勾衫／撞到對面牆 S11／E24。S08 仍為**明裝**面板固定於橡木固定屏板（非嵌入屏板）；試裝確認開門行程不遮擋 S08。**基本方案**門底 ≥20 mm 回風隙或回風百葉（TG-03）；**可選聲學升級**（重型靜音緩衝路軌＋門邊毛條＋自動升降門底封條＋Z 型消音回風百葉，門底可收至 5–8 mm）屬**建議一次過加選，+HKD 2,000–4,500，未計入基準** |
+| MEP | 67 點：電制 32、開關 11、網口／AP 9、水機 3、冷氣 6、通風 6；全部 z ≤ 2,450 mm；`ceiling_design_assumptions` 另列天花分層假設 | R3 六頁圖則、合併 PDF、JSON、R3 機電協調說明（2026-12-22 20:31 最新拉手修訂版已複本） |
+| 模型／面積 | GLB **7,602,560 bytes**（≈7.6 MB）、**2,062** 網格節點、70 材質、raw maxY 2.500；圖層 **64／48／1,572／378＝2,062** | 面積約 60.5 m² 不變；碰撞沿用不變腳印（62 點室內多邊形＋28 障礙） |
 
-### 未計入基準的待決事項（R2 Review）
-- **趟門聲學升級**（建議選項）：重型靜音緩衝路軌、門邊防撞隔音毛條、自動升降門底封條、Z 型消音回風百葉，參考 +HKD 2,000–4,500；基本方案維持門底 ≥20 mm 回風隙，任何縮窄方案必須保留有效回風。
-- **供電容量**：R1 的 63A 單相只屬概念；1990 年舊樓原裝總掣可能 40／50／60A，須註冊電工實測入屋總掣、主線、電錶及向管理處確認。**D3 4.0 mm² 屬保守設計而非錯誤**；如改 2.5 mm² 須就連續負載、敷設散熱、壓降及隔離掣端子容量書面覆核。室外機 ODU-01 4HP 實際尺寸／重量、原裝冷氣台承重、可達性與法團／MWCS 要求須核實；「客廳獨立 1 拖 1＋房間 1 拖 2/3」單點故障替代方案未寫入 R2 模型。
-- **廚房排風**：首選 Ø200 mm 油煙管；如原裝孔只 Ø150 mm，改用製造商容許 Ø150 喉的高靜壓變頻抽油煙機（供應商書面確認 ≥600 m³/h、靜壓、噪音），不可擅自擴外牆孔。
-- **工人房**：R1／R2 新設計師平面為 3 房 2 衛，沒有獨立工人房；舊方案「預留工人房位」已被 2026-12-17 新平面取代。如需預留暗藏冷氣去水、電位及開關，須於封板前指示（參考 +HKD 2,500–4,500，未計基準）。
-- 完整內容見 `assets/downloads/Sage-and-Oak_R2_review_sheet_A3.pdf`（及 PNG）與 `Sage-and-Oak_MEP_notes_R2.md`；`Sage-and-Oak_MEP_notes_R1.md` 保留為歷史版本。
+### 未決／HOLD／可選（未計入基準；R3 修正屬零或中性成本，未改原報價）
+- **趟門聲學升級**：建議一次過加選，+約 HKD 2,000–4,500，未計基準；任何縮窄門底縫方案必須保留有效回風。
+- **供電 63A 暫定／HOLD**：須註冊電工實測總掣、主線、電錶及向管理處確認；7.2 kW 電磁爐＋3.0 kW 水機＋冷氣輸入可能超載。D3 4.0 mm² 屬保守設計（非錯誤）；改 2.5 mm² 須就連續負載、散熱、壓降及端子容量書面覆核。
+- **ODU-01 4HP 平台／承重／拓樸**：尺寸、重量、鏽蝕、膨脹螺絲、可達性、排水及法團／富城／MWCS 審批未核；未批不可買機、訂支架、搭棚或開工。「客廳獨立 1 拖 1＋房間 1 拖 2/3」單點故障替代方案未計基準、未寫入模型。
+- **廚房排風孔**：Ø200 首選；如現場只 Ø150，改用製造商容許 Ø150 喉的高靜壓變頻抽油煙機（供應商書面確認 ≥600 m³/h、靜壓、噪音），不擅自擴孔。
+- **WM-01 換芯淨空**：≥W450×D200×H450 必須是扣除星盆底、U 型隔氣、去水橫支、冷水三通及層板後的**實際 NET 淨空**；訂購前以選定機型／濾芯抽換方向放樣，不足即 **HOLD 訂購**。
+- **工人房**：R1／R2／R3 新平面為 3 房 2 衛、無獨立工人房；如要預留暗藏冷氣去水、電位、開關（+HKD 2,500–4,500，未計基準），封板前書面決定。
+- 完整內容：`assets/downloads/Sage-and-Oak_R3_review_sheet_A3.pdf`（+PNG）、`Sage-and-Oak_MEP_notes_R3.md`；`R2_review_sheet_A3.pdf`／`MEP_notes_R2.md`／`MEP_notes_R1.md` 保留為歷史版本。
 
 ## 頁面
-
 | 檔案 | 內容 |
 |---|---|
-| `index.html` | 品牌首頁：深森綠 hero、設計敘事、**R2 樓底修正**八格數字摘要＋三張 R2 局部渲染卡（衣櫃牆 2,455／趟門 2,316／上下格床 +395・+1,520・+1,760）、待決事項註記、材質色板、R2 三視圖＋海報畫廊、九空間平面索引（SVG，衣櫃牆／趟門示意）、流程、五類師傅圖則預覽、免責聲明、原生 `<dialog>` 燈箱。 |
-| `3d.html` | 互動 3D：three.js r187 + GLTFLoader + OrbitControls；拖曳旋轉、滾輪／雙指縮放、右鍵平移；7 個預設視角＋9 個熱點；4 組圖層（牆體與外窗 64／門扇 48／傢俬・廚衛・軟裝 1,574／地板與基座 378）；牆體透明度、自動旋轉；67 個 R2 MEP 點位按 6 類疊加（`?mep=1` 或 `?mep=power,switch,data,water,hvac,airflow`）。 |
-| `vr.html` | 第一身導覽 + WebXR-ready：眼睛高度 1.55 m、無屋頂 GLB、62 點室內多邊形＋28 個障礙（R2 高度修正不改變步行平面）、拖曳環視、WASD／方向鍵、Shift、Q／E、1–9 傳送、R 回玄關、九個金色光圈、即時房間名與指南針；觸控拖曳＋螢幕搖桿。 |
-| `drawings.html` | R2 師傅圖則庫：5 類工程、6 張 A3 PDF＋6 張 PNG 預覽；**R2 樓底 2,500 修正及 Review 回應** A3 檢討表 callout／燈箱；E-02 11 開關面板、Z1–Z11、S08 定案（1,420 mm）；E21 540、FCU 2,060–2,360、AP／排氣扇 2,440、D06 520；A-01 修正 FCU-03 位置描述；V-01 TG-03、Ø200／Ø150 替代、聲學升級；合併 6 頁 PDF、67 點 MEP JSON、R2 機電協調說明下載。 |
-| `originals.html` | **05 原圖則 · 原始參考存檔**：5 張第三方圖像卡（中原放盤圖／樓層分佈＋面積表／粉紅原裝圖則；BD FLAT-D 標尺寸工作副本／Blocks II–III 標準層全圖）＋全座 PDF 兩頁預覽；原生 `<dialog>` 原件燈箱（原件下載／另開新視窗）；醒目的「原圖 ≠ R2 設計圖 ≠ 施工圖」使用限制；來源、SHA-256 清單、`<details>` 完整雜湊、原件參考包 ZIP、來源說明、索引總覽；與 R2 圖則／Review／首頁 R2 互相對照。 |
-| `404.html` | 自訂找不到頁面。 |
-| `favicon.svg`、`site.webmanifest` | 圖示及 PWA manifest（無 service worker）。 |
+| `index.html` | 首頁：R3 hero／敍事（R1→R2→R3 歷史）；**R3 精修** section（id `r3`）：深綠 **「結構樓底 2,500 ≠ 完成假天花」三格天花分層帶**（A 浴室假天花 2,250／B AP 2,440 條件式／C FCU-01～04 2,030–2,330 逐機量障礙）＋3 張 R3 卡片（衣櫃 2,400＋裁切封板／書檯 962／E21 540；趟門 2,316、內嵌暗古銅凹槽拉手只凸約 4 mm；超矮床 +350／+1,420／≤120／890／340·≥320／1,080）＋12 格數字摘要＋HOLD 註記；R3 三視圖、海報、平面索引 SVG、流程、師傅圖則預覽、**05 原圖則 teaser**、免責、CTA。 |
+| `3d.html` | three.js r187 互動 3D：R3 GLB 7.6 MB／2,062 網格／70 材質；圖層 64／48／1,572／378；67 個 R3 MEP 點位疊加（`?mep=`）；R3 精修 label、rail 說明與房間卡（客廳 2,400＋50–100 封板、次臥一 +350／890／+1,420／≤120／340／1,080、次臥二 2,400＋裁切封板／962／540／520／內嵌暗古銅凹槽拉手）。 |
+| `vr.html` | 第一身導覽＋WebXR-ready；R3 GLB、相同步行碰撞（衣櫃牆／趟門／上下格床／木梯 footprints 不變）；R3 welcome／note 更新（結構 2,500 為假設、浴室假天花 2,250 暫定、FCU 再降 30、床褥上限 ≤120 等）。 |
+| `drawings.html` | R3 師傅圖則庫：6 A3 PDF＋6 PNG＋合併 6 頁 PDF；**R3 精修 callout**（`#r3-review`，天花分層／人體工學／收口，下載 R3 檢討表 PDF＋PNG 燈箱）；E-01 電位、E-02 11 開關 Z1–Z11、S08 明裝定案 1,420、E21 540、D06 520；N-01 AP 2,440 條件式明裝；W-01 WM-01 換芯 NET 淨空／HOLD；A-01 FCU 2,030–2,330、FCU-03 南牆 1.36 m 沿用 R2 只降 30、逐機樑底淨空、ODU HOLD；V-01 EF 2,250、TG-03、聲學升級、Ø200／Ø150、WM 淨空；下載 R3 MEP JSON、R3 說明、R3 檢討表 PDF；R2 歷史連結保留。 |
+| `originals.html` | **05 原圖則 · 原始參考存檔**（2026-12-22 新增，第五個頂層頁；不屬 R3 設計、原件不變）：5 張第三方圖像卡＋全座 PDF 兩頁預覽＋原件燈箱；醒目 notice 已更新為 **「原圖 ≠ R3 設計圖 ≠ 施工圖」**、原裝兩房 vs 現行 R3（源自 R1→R2→R3 設計師新三房平面）；全文 current 連結指向 R3 說明／R3 檢討表／`drawings.html#r3-review`／`index.html#r3`。 |
+| `404.html` | 自訂找不到頁面（導覽 5 項）；`favicon.svg`、`site.webmanifest`（R3 描述）。 |
+| `assets/css/originals.css` | 05 原圖則頁與首頁 provenance teaser 樣式。 |
 
-## 本機預覽
-
-```powershell
-cd flat-plan-project\site
-python -m http.server 8788
-# 開啟 http://127.0.0.1:8788/index.html
+## 目錄（摘要）
 ```
-ES modules、importmap、fetch 與 GLB 需要 HTTP；直接 `file://` 只會看到錯誤提示。GitHub Pages 把 `site/` 內容放在發佈根即可；全部連結相對路徑；WebXR 需 HTTPS（GitHub Pages 已符合）。
-
-## 目錄
-
-```
-site/
-├─ index.html · 3d.html · vr.html · drawings.html · 404.html
-├─ favicon.svg · site.webmanifest · README.md
-└─ assets/
-   ├─ css/      site.css（含 R2 數字摘要、R2 Review callout）、viewer.css、originals.css（05 原圖則＋首頁 provenance teaser）、fonts.css
-   ├─ js/       site.js（含原件燈箱 `#orig-dialog`）、viewer.js、vr.js、spatial-data.js
-   ├─ vendor/   three.js r187 + GLTFLoader／OrbitControls／RoomEnvironment／utils（全部本機）
-   ├─ fonts/    Bodoni Moda、Noto Serif TC、Noto Sans TC 的 WOFF2 子集（OFL）
-   ├─ img/      R2 hero／俯視／南向／海報／整理圖、detail 裁切、r2-bunk／r2-tatami／r2-door、r2-review、grain；`originals/` 為 05 原圖則的優化 WebP 縮圖／燈箱預覽（orig-01…orig-05、orig-index、orig-pdf-p1/p2 及 -lg）
-   ├─ drawings/ R2 6 張 PDF + 6 張 PNG + 合併 6 頁 PDF（原始檔名）
-   ├─ originals/ 05 原圖則存檔：5 張第三方原件＋原 PDF＋`PDF頁面預覽/` 2 張渲染 PNG＋索引總覽 JPG＋`SHA256SUMS_原圖則.txt`＋存檔版來源說明 md（全部與 `output/08_原圖則/` 逐 byte 相同，見下）
-   ├─ data/     mep.json（R2：67 點，6 類，全部 z ≤ 2,450 mm）
-   └─ downloads/ R2 A4 海報 PDF/JPG、A3 整理圖 PDF、R2 MEP JSON、R2 機電協調說明、R2 檢討表 A3 PDF/PNG、R1 說明（歷史）；05 原圖則：`Sage-and-Oak_05_原圖則_參考包.zip`（6 原件＋網站版說明＋SHA256SUMS）、`Sage-and-Oak_05_原圖則_來源及使用說明.md`（網站版，含發佈附註）
+site/  index.html·3d.html·vr.html·drawings.html·originals.html·404.html·README.md
+ assets/css/   site.css（含 R3 天花分層帶／facts／note）、originals.css、viewer.css、fonts.css
+ assets/js/    site.js（燈箱：drawing-dialog、orig-dialog）、viewer.js、vr.js、spatial-data.js
+ assets/img/   R3 hero／top／south／poster／poster-lg／detail-*／r3-bunk／r3-tatami／r3-door／r3-review／grain；originals/ 為 05 原圖則優化 WebP
+ assets/drawings/ R3 6 PDF＋6 PNG＋合併 6 頁 PDF（與 output/04_裝修師傅圖 逐 byte 相同）
+ assets/data/  mep.json（R3 67 點＋ceiling_design_assumptions）
+ assets/originals/ 05 原圖則 11 個存檔檔（byte-identical to output/08_原圖則；未受 R3 影響）
+ assets/downloads/ R3 poster A4 PDF/JPG、R3 review sheet PDF/PNG、R3 MEP JSON、R3 notes、R2 歷史 notes/review、R1 notes、05 參考包 ZIP、05 來源說明（網站版）、keyplan PDF
+ assets/fonts/ 子集 WOFF2（90 files，約 4.95 MB；self-hosted OFL）
 ```
 
 ## 資料與座標
-- 模型：`assets/model/flat-plan.glb`（R2：7.6 MB，2,064 個 glTF mesh 節點、70 種材質、無貼圖／相機／燈光；無屋頂；最高點 2.500 m）。1 unit = 1 m；平面 x → three.x、平面 y → three.z = −y、高度 → three.y；樓面 y≈0；眼睛高度 1.55 m。
-- 圖層（依頂層節點名稱）：`牆體_ / 窗_` 64、`門_` 48、`地台_ / 地坪_ / 基座_` 378、其餘傢俬／廚衛／軟裝／衣櫃間房牆・趟門・上下格床 1,574（含 15 個書頁子節點）＝ 2,064。
-- 碰撞：`spatial-data.js` 由 `work/blender/blender_geom.json` 的 `interior` 62 點多邊形＋28 個腳印產生，玩家半徑 0.18 m。R1 起：衣櫃間房牆 `[0.14,7.65,3.50,8.27]`、上下格床連木梯 `[0.78,4.78,2.76,6.08]`、停靠趟門 `[3.604,5.40,3.65,6.34]`；R2 高度修正不改腳印，沿用不變；地台為 +220 mm 抬升非障礙。
-- MEP：`mep.json` 為 `R2 · 2026-12-22 · 樓底2,500修正版（暫定；待現場雷射覆尺）`，67 點：power 32、switch 11、data 9、water 3、hvac 6、airflow 6；z 為主層 FFL0 起的絕對高度（mm）。3D 疊加映射為 `x/1000, z/1000, −y/1000`，預設全關。
+- GLB：7,602,560 bytes、2,062 mesh nodes、70 materials、無貼圖／相機／燈光、無屋頂、raw maxY 2.500 m；1 unit=1 m；平面 x→three.x、y→three.z=−y、高度→three.y；眼高 1.55 m。圖層依頂層節點：牆體與外窗 64／門扇與門框 48／傢俬・廚衛・軟裝 1,572／地板與基座 378＝2,062。R3 新增 `衣櫃間房牆_現場裁切頂封板_50至100mm`、`趟門_次臥二_內嵌暗拉手_古銅倒角框`、`_陰影凹槽`。
+- 碰撞：`spatial-data.js` 由 `work/blender/blender_geom.json` interior 62 點＋28 障礙生成，玩家半徑 0.18 m；R3 未改腳印，沿用衣櫃牆 `[0.14,7.65,3.50,8.27]`、上下格床連木梯 `[0.78,4.78,2.76,6.08]`、停靠趟門 `[3.604,5.40,3.65,6.34]`；+220 mm 地台為抬升非障礙。
+- MEP：`mep.json` revision `R3 · 2026-12-22 · 樓底2,500 精修版（待現場雷射覆尺）…`，67 點分 6 類，全部 z ≤ 2,450 mm；EF-01/02 z2,250、FCU 中心 z 2,210/2,205/2,202.5/2,195（對應機身 z2,030–2,330/2,320/2,315/2,300）、AP 2,440、E21 540；`ceiling_design_assumptions` 含結構樓底 2,500、浴室假天花 2,250、藏管 250、AP 明裝條件、FCU 逐機樑底覆核、消防檢修。
 
-## WebXR 與限制
-- `vr.html`：`renderer.xr.enabled = true`、`immersive-vr` session、`local-floor`；控制器射線指向地板金色光圈按 select／trigger 傳送；搖桿左右 ±30° 快速轉身、前後步行（碰撞）；無頭顯時顯示「未偵測到 VR 頭顯：已啟用第一身模式」。
-- **WebXR 未經實體頭顯測試** — 只驗證降級路徑、接口、第一身模式；控制器按鍵、搖桿軸向、站立身高可能需按裝置微調。
-- R2 仍屬概念／桌面修訂：樓底 2,500 mm 待現場雷射覆尺；衣櫃間房牆屬訂造傢俬非結構牆；趟門非防火門；上下格床承重／防翻倒／床品厚度須按製造商及訂造圖核算；全部機電點位只供協調。
-- 效能：headless SwiftShader 約 1–2 fps；R2 GLB 約 2,800+ draw calls，桌面獨顯預期流暢，低階手機可能較吃力（pixelRatio ≤ 2）；無 Draco。
-- `output/01_FreeCAD` 整理圖沿用為原 DWG 重建底圖（R2 只修正高度，平面不變）；R2 房間改動以 3D、三張 R2 渲染、海報及 R2 圖則為準。
-- 海報、圖則、合併本、MEP JSON、R2 說明與 R2 檢討表為 root 交付檔複本；原檔更新時需重新覆蓋 `site/assets/`（並重跑 `work/web/build_assets.py` 等）。
+## 05 原圖則（2026-12-22 新增；R3 期間未改原件）
+- 六個第三方原件（5 圖像＋1 PDF 2 頁）逐 byte 保留：原件合共 **3,742,434 bytes（約 3.74 MB）**；`site/assets/originals/` 11 檔與 `output/08_原圖則/` byte-identical、`SHA256SUMS_原圖則.txt` 10 項核對通過。原件、索引、PDF 預覽、說明均未因 R3 改動；只更新網站上「現行 R3」措辭及 cross-link。
+- 版權／使用限制：原圖 ≠ R3 設計圖 ≠ 施工圖；只供個人項目來源參考；不可當公有領域、另行轉載或作商業用途；原件含水印／聲明，未移除、未改圖。原裝兩房 vs R3 三房新平面；BD FLAT-D 非核證副本。存檔版說明為 2026-12-22 快照；網站版說明加發佈附註（按用戶「放上github page, 05 原圖則」指示）。
+- 下載：`Sage-and-Oak_05_原圖則_參考包.zip`（1,867,812 bytes：6 原件＋網站版說明＋SHA256SUMS）；索引 JPG、預覽 PNG、SHA256SUMS 原樣可於 `assets/originals/` 取得。
 
-## 已驗證（本機 headless Chrome + SwiftShader；R2 重跑）
-- `test_3d.cjs`：R2 GLB 載入、2,064 節點分類 64/48/1,574/378、拖曳／滾輪／預設／熱點／圖層／牆體透明度／自動旋轉、6 類 MEP（32/11/9/3/6/6＝67、`R2 · 67 點`）、`?mep=`；無 R0／舊高度文案。
-- `test_vr.cjs`：第一身載入、9 傳送點 free 及房間對應、R2 沿用腳印碰撞（衣櫃牆／床／木梯／趟門葉 blocked；走廊、次臥二門口、房內、地台、主臥門口 walkable）、W、E、拖曳、撞牆、1–9、R、說明、XR 降級。
-- `test_pages.cjs`：首頁 R2 區（3 張 R2 渲染、R2 樓底 2,500 修正版、2,455／+395／2,316 等）、圖則庫 R2（11 開關、S08、E21 540、FCU 2,060–2,360、AP 2,440、Ø150、FCU-03 1.36 m、review callout、無舊值／R0／HOLD）、12 個 PDF/PNG、review sheet PDF、404、手機選單、reveal、圖片、零錯誤。
-- `test_mobile_apps.cjs`：390×844 觸控；3D 單欄與 2,064 圖層；VR 觸控環視、搖桿步行、傳送、HUD 不溢出。
-- 截圖在 `work/web/shots/`；結果 JSON／log 在 `work/web/`。
+## 已驗證（R3 最終一輪，headless Chrome + SwiftShader）
+- **`test_3d.cjs`：31/31 PASS** — R3 GLB 載入、2,062 節點分層 64/48/1,572/378、相機／拖曳／滾輪／預設／熱點／圖層／alpha／auto-rotate、客廳卡 2,400＋50–100、次臥一卡 +350／890／+1,420／≤120／340／1,080、次臥二卡 2,400／962／內嵌暗古銅凹槽、6 類 MEP chips（32/11/9/3/6/6＝67，`R3 · 67 點`）、`?mep=`、無 R0／舊 R2 高度文案。
+- **`test_vr.cjs`（R3 port 副本 `test_vr_r3.cjs`）：25/25 PASS**（單獨重跑）— 9 傳送點 free 及房間正確；衣櫃牆／床／木梯／趟門葉 blocked；走廊、趟門旁、次臥二門口、房內、地台、主臥門口 walkable；W、E、拖曳、撞牆、1–9、R、說明、XR 降級。並行測試時偶有 E-key／W-key 焦點時序 flake（yaw 不變、0.00 m）；單獨重跑 25/25 通過，vr.js 自 R2 起未改。
+- **`test_pages.cjs`：41/41 PASS** — 首頁 R3 精修：3 格天花分層帶、3 R3 渲染、12 facts、R3 badge；文案 R3 值（2,400／50–100／≤120／+350／890／+1,420／340／1,080／962／2,250／2,030–2,330／2,440／2,316／內嵌暗古銅凹槽／只凸約 4 mm／13 mm／36 mm），無舊 R2 高度（2,455／1,574／2,064／2,060–2,360／+395／+1,520／離天花 45／到頂）；`viewer.js` 房間文案 R3；無 r1/r2 webp 引用；drawings R3 全套（E/N/W/A/V 更新、WM HOLD、R3 callout `#r3-review`、R2 歷史連結保留）；assets 200、dialog、404、手機 menu 5 連結、mobile lazy images、reveals。`test_originals.cjs`：**27/27 PASS**（05 archive 齊全、notice 已更新 R3、現行 links R3、無 `_R2_` 連結、孤燈箱／Escape／PDF 卡、手機）。
+- **`test_mobile_apps.cjs`：14/14 PASS** — R3 3D 單欄／圖層 64/48/1,572/378；VR 觸控環視、搖桿步行、傳送、HUD 不溢出。
+- **`shoot_r3.cjs`**：index reveals 29/29、broken images []；3D problems []；VR／3D R3 截圖重拍。截圖：`work/web/shots/index-hero-desktop.png`、`index-full-desktop.jpg`、`index-r3.png`、`index-r3-grid.png`、`index-views.png`、`index-plan.png`、`index-originals-teaser.png`、`3d-overview.png`、`3d-top.png`、`3d-living.png`、`3d-bed1.png`、`3d-bed2.png`、`vr-*.png`、`drawings-full-desktop.jpg`、`drawings-filter-e.png`、`originals-*.png`、`mobile-*.png`。
+- 檔案核對：R3 drawings 13 檔與 `output/04_裝修師傅圖` byte-identical（SHA-256 逐檔核對）；MEP JSON（work／04／site）一致；R3 notes 與 04 最新 20:31 版一致；R3 review PDF 與 `output/10_R3精修` 一致；R3 poster PDF 與 `output/03_PhotoCraft` 一致；05 archive 11 檔未變。
+- **總站體積約 36.8 MB／178 files**（R2+05 為 34.78 MB）：R3 renders 替換、R3 review/notes 增加、05 原圖則存檔與 ZIP 保留；最初 R2 的 <25 MB 理想值因 05 原件存檔而超出，已於 README 如實註明。
 
-## 重新產生輔助資產（開發者）
-`work/web/`：`build_assets.py`（R2 WebP 含 r2-bunk／r2-tatami／r2-door／r2-review／下載複本）、`build_plan_svg.py`＋`inject_plan.py`、`walkability.py`＋`make_spatial.py`、`rename_r1_to_r2.py`＋`apply_r2_copy.py`（＋part2，R2 文案更新已執行）、`fetch_fonts.py`、`harness.cjs`、`test_3d.cjs`／`test_vr.cjs`／`test_pages.cjs`／`test_mobile_apps.cjs`、`shoot_r2.cjs`、`smoke_final.cjs`；**05 原圖則**：`build_originals.py`（逐 byte 複本＋SHA-256 核對＋WebP 縮圖／燈箱＋網站版說明＋ZIP）、`apply_originals.py`（全站導覽 05／頁腳／首頁 teaser／404／manifest）、`test_originals.cjs`、`shoot_r2.cjs`（index 截圖）。
-
-## 05 原圖則（Original Plans Archive · 2026-12-22 新增）
-
-- **定位**：第三方原件參考存檔（provenance / reference archive）；**不是 R2 設計圖、不是施工圖、不是 R3**。原裝是兩房（2 房 2 廁）；R2 源於 2026-12-17 設計師新三房平面 `平面方案.dwg`。R2 樓底 2,500 mm 依專案主檔紀錄，不能靠肉眼從營銷／工作 JPG 驗證。
-- **六個原件（全部逐 byte 保留；與 `output/08_原圖則/` 及用戶 Downloads 原件 SHA-256 一致）**：
-  | # | 原件 | 格式／尺寸／bytes | SHA-256（前 12…後 8） |
-  |---|---|---|---|
-  | 01 | `恒順園9座.png` | PNG RGBA 334×729 · 186,710 | `3722ec7f88bd…e031ea2` |
-  | 02 | `恒順園9座.jpg` | JPEG RGB 954×1098 · 134,897 | `83a57e959872…647df0c8` |
-  | 03 | `原裝圖則_中原_高清.jpg` | JPEG RGB 2048×2048 · 232,024 | `201d21c964c2…b619a7aad` |
-  | 04 | `BD圖則_FLAT-D_標尺寸_20261213.jpg` | JPEG RGB 1297×1041 · 280,388 | `d7eeb1a0680c…c5165cd3f0c` |
-  | 05 | `BD圖則_BlocksII-III_標準層.jpg` | JPEG RGB 2304×1728 · 596,327 | `3f4cdae9f741…f7e21fa1` |
-  | 06 | `屯門-恆順園-全部期數-9座.pdf` | PDF 2 頁 · 2,312,088 | `c9d81830b2d6…fd2b2f02` |
-  原件合共 **3,742,434 bytes（約 3.74 MB）**；5 圖像 1,430,346 bytes＋PDF 2,312,088 bytes。
-- **衍生檔案（非原件，已標明）**：`PDF頁面預覽/…頁1_預覽.png`（2000×1940）、`…頁2_預覽.png`（2000×1222）— 由原 PDF 以 PDFium 2× 渲染；`00_原圖則_索引總覽.jpg`（2400×2180，977,566 bytes）。網站以優化 WebP 顯示（`assets/img/originals/`），原件 PNG/JPG 可供下載／另開。
-- **核對**：`site/assets/originals/` 已複製 11 個存檔檔案（6 原件＋索引＋2 預覽＋存檔版說明＋SHA256SUMS），全部與 `output/08_原圖則/` byte-identical；`SHA256SUMS_原圖則.txt` 10 項逐一核對通過。原始下載檔及 `output/` 沒有被改動。
-- **來源說明兩版本**：`assets/originals/來源及使用說明_05_原圖則.md` 為 2026-12-22 整理時的快照（原文保留，內文「沒有公開上載」指當時狀態）；`assets/downloads/Sage-and-Oak_05_原圖則_來源及使用說明.md` 為網站版：逐字保留原文，只把「沒有公開上載」一段按用戶其後指示更新為「已隨網站於 GitHub Pages 展示，僅作個人項目來源紀錄」，並加發佈附註。ZIP 內的說明為網站版；ZIP 的 SHA256SUMS 對應存檔版，故網站版 md 與存檔版雜湊不同屬預期。
-- **版權與使用限制**：原件含水印／聲明及 BD 資料，版權屬中原地產／屋宇署等原權利人；按業主指示公開展示，**不可當作公有領域、另行轉載或作商業用途**；只供個人項目來源參考。原圖不可作量度、訂造、施工、驗收、法律或按揭用途；BD FLAT-D 是帶註記工作副本、非屋宇署核證副本；法定用途請向屋宇署 BRAVO 申請正式副本。原件水印、註解、掃描斜度／模糊全部保留。
-- **下載**：`assets/downloads/Sage-and-Oak_05_原圖則_參考包.zip`（六個原件＋網站版來源說明＋SHA256SUMS；1,867,812 bytes）；亦可於 `originals.html` 逐張下載原件、原 PDF、預覽 PNG、索引 JPG、SHA256SUMS。
-- **首頁**：`index.html` 新增 `.originals-teaser`（「05 原圖則 · 原始參考存檔 — 由原圖開始，保留來源。」）連到 `originals.html`；全站頂部導覽（index／3d／vr／drawings／originals／404）與頁腳（index／3d／drawings／originals）已加入 **05 原圖則**；`vr.html` 無頁腳故只更新頂部導覽；404 文案更新為五個地方。
-
-## 05 原圖則驗證（最終一輪）
-
-- **`test_originals.cjs`：26/26 PASS** — 存檔檔存在；桌面 title／單一 h1／landmarks／fonts self-hosted／零外部請求；頂部導覽 5 項、目前頁 `05 原圖則`、頁腳連結；5 圖像卡＋2 PDF 預覽卡＋10 個原件燈箱觸發；notice 必讀字句（原圖 ≠ R2…／兩房／非核證副本／水印／不可量度／BRAVO）；`<details>` 含 ≥10 個 64 位 SHA-256；全部圖片載入、reveals 14/14；頁內引用 23 個 asset URLs 全部 200；原件卡燈箱（原 PNG、標題、下載／另開連結）、Escape 關閉；PDF 卡燈箱（優化 lg WebP、原 PNG 連結）；關閉按鈕；零 console/network 錯誤。首頁導覽 5 項（wide）＋footer＋teaser 載入；3d／vr／drawings／404 導覽 5 項、無橫向溢出；3d 與 vr smoke：R2 GLB ready；手機 390×844：原圖則單欄、無溢出、選單 popover 5 項、全頁圖片載入、reveals 14/14、零錯誤。
-- **`test_pages.cjs`：39/39 PASS**（手機選單斷言更新為 5 連結含 05 原圖則；R2 其他不變）。
-- **`test_mobile_apps.cjs`：14/14 PASS**（R2 3D 圖層與單欄、VR 觸控環視／搖桿步行／傳送）。
-- 3D／VR 完整 R2 測試（28/28、25/25）在 nav 變更前已通過；nav 變更後 `test_originals` 已做 3D／VR GLB ready＋零錯誤 smoke，頁面無其他改動。
-- **總站體積**：加入 05 原圖則後 **34.78 MB**（161 files；R2 為 23.02 MB；原圖則存檔原件＋索引＋PDF 預覽＋ZIP 約 11.8 MB，屬離線存檔本質，超出最初 R2 的 <25 MB 理想值；瀏覽原圖則頁只載入約 1.24 MB 優化 WebP 以內，原件只在放大／下載時讀取）。
-- **截圖**：`work/web/shots/originals-desktop.png`、`originals-full-desktop.jpg`、`originals-dialog.png`、`mobile-originals.png`、`mobile-originals-menu.png`、`mobile-originals-full.jpg`、`index-hero-desktop.png`（已刷新，顯示 05 導覽）、`index-originals-teaser.png`。
+## 限制
+- R3 屬桌面精修：結構樓底 2,500 為假設、浴室假天花 2,250 暫定、FCU 上方實際樑底／窗簾盒淨空、衣櫃最矮天花、AP 天花條件、WM-01 NET 淨空、供電 63A、ODU 平台／拓樸等全部待現場雷射覆尺、天花分層及承辦商確認。無通風／結構／消防／法規保證；不作物料訂購或施工依據。
+- **WebXR 未經實體頭顯測試**（只驗證降級狀態、接口、第一身模式）；headless SwiftShader 約 1–2 fps；GLB 約 2,800+ draw calls，低階手機可能較吃力。
+- `output/01_FreeCAD` 之整理圖底圖沿用原 DWG；R3 只精修高度與收口，平面不變。05 原圖則頁 notices 所述原圖與 R3 無關，原件不因 R3 更新。
+- 截圖／log 位於 `work/web/shots/`、`work/web/test_*_run.log`、`vr_r3_final.log`、`shoot_r3.log`；輔助腳本：`work/web/build_assets.py`（R3 WebP／海報／review）、`apply_r3_copy.py`＋`apply_r3_copy_viewer.py`、`apply_r3_drawings.py`、`rename_r2_to_r3.py`、`update_r3_tests.py`、`patch_r3_*.py`、`shoot_r3.cjs`、`test_originals.cjs`、`build_originals.py` 等。
