@@ -218,6 +218,36 @@
     });
   }
 
+  /* ---------------- 05 原圖則: original artefact lightbox ---------------- */
+  const origDialog = $('#orig-dialog');
+  if (origDialog) {
+    const oImg = $('#orig-dialog-img', origDialog);
+    const oTitle = $('#orig-dialog-title', origDialog);
+    const oSub = $('#orig-dialog-sub', origDialog);
+    const oDl = $('#orig-dialog-download', origDialog);
+    const oOpen = $('#orig-dialog-open', origDialog);
+    $$('[data-orig-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = btn.dataset;
+        const original = d.full || '';
+        oImg.src = d.lg || original;
+        oImg.alt = (d.title || '原件') + ' — 原始參考圖（保留原有水印及註解）';
+        oTitle.textContent = d.title || '原件預覽';
+        oSub.textContent = d.sub || '';
+        if (original) {
+          oDl.href = original;
+          oDl.setAttribute('download', d.file || '');
+          oDl.hidden = false;
+          oOpen.href = original;
+          oOpen.hidden = false;
+        } else {
+          oDl.hidden = true; oOpen.hidden = true;
+        }
+        openDialog(origDialog);
+      });
+    });
+  }
+
   /* ---------------- Tiny status helper for inline readers (optional) ---------------- */
   const yearEls = $$('[data-year]');
   yearEls.forEach((el) => { if (!el.textContent.trim()) el.textContent = String(new Date().getFullYear()); });

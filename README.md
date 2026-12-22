@@ -7,6 +7,8 @@
 > R1（2026-12-21）室內設計修訂仍然有效：次臥二拆去舊玻璃隔斷，改為衣櫃間房牆（客廳面胡桃木格柵背牆／睡房面五扇橡木格柵櫃門）、+220 mm 榻榻米地台（5 塊榻榻米、低 futon、升高書檯）與停靠走廊的實木橡木趟門；次臥一改為自然橡木上下格床（護欄、南側六級木梯）。
 >
 > 概念視覺化，並非施工圖、報價或銷售依據。原始 DWG 保持不變；牆高、物料、燈光、機電點位均為設計假設。
+>
+> **05 原圖則（2026-12-22 新增）**：依用戶明確指示「放上github page, 05 原圖則」，把 `output/08_原圖則/` 的第三方原件參考存檔加入成為第五個頂層頁面 `originals.html`（導覽列 01–05）。此為來源存檔，**不是 R3 設計**，也不代表 R2 曾被修改。
 
 ## R2 數字一覽
 
@@ -36,6 +38,7 @@
 | `3d.html` | 互動 3D：three.js r187 + GLTFLoader + OrbitControls；拖曳旋轉、滾輪／雙指縮放、右鍵平移；7 個預設視角＋9 個熱點；4 組圖層（牆體與外窗 64／門扇 48／傢俬・廚衛・軟裝 1,574／地板與基座 378）；牆體透明度、自動旋轉；67 個 R2 MEP 點位按 6 類疊加（`?mep=1` 或 `?mep=power,switch,data,water,hvac,airflow`）。 |
 | `vr.html` | 第一身導覽 + WebXR-ready：眼睛高度 1.55 m、無屋頂 GLB、62 點室內多邊形＋28 個障礙（R2 高度修正不改變步行平面）、拖曳環視、WASD／方向鍵、Shift、Q／E、1–9 傳送、R 回玄關、九個金色光圈、即時房間名與指南針；觸控拖曳＋螢幕搖桿。 |
 | `drawings.html` | R2 師傅圖則庫：5 類工程、6 張 A3 PDF＋6 張 PNG 預覽；**R2 樓底 2,500 修正及 Review 回應** A3 檢討表 callout／燈箱；E-02 11 開關面板、Z1–Z11、S08 定案（1,420 mm）；E21 540、FCU 2,060–2,360、AP／排氣扇 2,440、D06 520；A-01 修正 FCU-03 位置描述；V-01 TG-03、Ø200／Ø150 替代、聲學升級；合併 6 頁 PDF、67 點 MEP JSON、R2 機電協調說明下載。 |
+| `originals.html` | **05 原圖則 · 原始參考存檔**：5 張第三方圖像卡（中原放盤圖／樓層分佈＋面積表／粉紅原裝圖則；BD FLAT-D 標尺寸工作副本／Blocks II–III 標準層全圖）＋全座 PDF 兩頁預覽；原生 `<dialog>` 原件燈箱（原件下載／另開新視窗）；醒目的「原圖 ≠ R2 設計圖 ≠ 施工圖」使用限制；來源、SHA-256 清單、`<details>` 完整雜湊、原件參考包 ZIP、來源說明、索引總覽；與 R2 圖則／Review／首頁 R2 互相對照。 |
 | `404.html` | 自訂找不到頁面。 |
 | `favicon.svg`、`site.webmanifest` | 圖示及 PWA manifest（無 service worker）。 |
 
@@ -55,14 +58,15 @@ site/
 ├─ index.html · 3d.html · vr.html · drawings.html · 404.html
 ├─ favicon.svg · site.webmanifest · README.md
 └─ assets/
-   ├─ css/      site.css（含 R2 數字摘要、R2 Review callout）、viewer.css、fonts.css
-   ├─ js/       site.js、viewer.js、vr.js、spatial-data.js
+   ├─ css/      site.css（含 R2 數字摘要、R2 Review callout）、viewer.css、originals.css（05 原圖則＋首頁 provenance teaser）、fonts.css
+   ├─ js/       site.js（含原件燈箱 `#orig-dialog`）、viewer.js、vr.js、spatial-data.js
    ├─ vendor/   three.js r187 + GLTFLoader／OrbitControls／RoomEnvironment／utils（全部本機）
    ├─ fonts/    Bodoni Moda、Noto Serif TC、Noto Sans TC 的 WOFF2 子集（OFL）
-   ├─ img/      R2 hero／俯視／南向／海報／整理圖、detail 裁切、r2-bunk／r2-tatami／r2-door、r2-review、grain
+   ├─ img/      R2 hero／俯視／南向／海報／整理圖、detail 裁切、r2-bunk／r2-tatami／r2-door、r2-review、grain；`originals/` 為 05 原圖則的優化 WebP 縮圖／燈箱預覽（orig-01…orig-05、orig-index、orig-pdf-p1/p2 及 -lg）
    ├─ drawings/ R2 6 張 PDF + 6 張 PNG + 合併 6 頁 PDF（原始檔名）
+   ├─ originals/ 05 原圖則存檔：5 張第三方原件＋原 PDF＋`PDF頁面預覽/` 2 張渲染 PNG＋索引總覽 JPG＋`SHA256SUMS_原圖則.txt`＋存檔版來源說明 md（全部與 `output/08_原圖則/` 逐 byte 相同，見下）
    ├─ data/     mep.json（R2：67 點，6 類，全部 z ≤ 2,450 mm）
-   └─ downloads/ R2 A4 海報 PDF/JPG、A3 整理圖 PDF、R2 MEP JSON、R2 機電協調說明、R2 檢討表 A3 PDF/PNG、R1 說明（歷史）
+   └─ downloads/ R2 A4 海報 PDF/JPG、A3 整理圖 PDF、R2 MEP JSON、R2 機電協調說明、R2 檢討表 A3 PDF/PNG、R1 說明（歷史）；05 原圖則：`Sage-and-Oak_05_原圖則_參考包.zip`（6 原件＋網站版說明＋SHA256SUMS）、`Sage-and-Oak_05_原圖則_來源及使用說明.md`（網站版，含發佈附註）
 ```
 
 ## 資料與座標
@@ -87,4 +91,33 @@ site/
 - 截圖在 `work/web/shots/`；結果 JSON／log 在 `work/web/`。
 
 ## 重新產生輔助資產（開發者）
-`work/web/`：`build_assets.py`（R2 WebP 含 r2-bunk／r2-tatami／r2-door／r2-review／下載複本）、`build_plan_svg.py`＋`inject_plan.py`、`walkability.py`＋`make_spatial.py`、`rename_r1_to_r2.py`＋`apply_r2_copy.py`（＋part2，R2 文案更新已執行）、`fetch_fonts.py`、`harness.cjs`、`test_3d.cjs`／`test_vr.cjs`／`test_pages.cjs`／`test_mobile_apps.cjs`、`shoot_r2.cjs`、`smoke_final.cjs`。
+`work/web/`：`build_assets.py`（R2 WebP 含 r2-bunk／r2-tatami／r2-door／r2-review／下載複本）、`build_plan_svg.py`＋`inject_plan.py`、`walkability.py`＋`make_spatial.py`、`rename_r1_to_r2.py`＋`apply_r2_copy.py`（＋part2，R2 文案更新已執行）、`fetch_fonts.py`、`harness.cjs`、`test_3d.cjs`／`test_vr.cjs`／`test_pages.cjs`／`test_mobile_apps.cjs`、`shoot_r2.cjs`、`smoke_final.cjs`；**05 原圖則**：`build_originals.py`（逐 byte 複本＋SHA-256 核對＋WebP 縮圖／燈箱＋網站版說明＋ZIP）、`apply_originals.py`（全站導覽 05／頁腳／首頁 teaser／404／manifest）、`test_originals.cjs`、`shoot_r2.cjs`（index 截圖）。
+
+## 05 原圖則（Original Plans Archive · 2026-12-22 新增）
+
+- **定位**：第三方原件參考存檔（provenance / reference archive）；**不是 R2 設計圖、不是施工圖、不是 R3**。原裝是兩房（2 房 2 廁）；R2 源於 2026-12-17 設計師新三房平面 `平面方案.dwg`。R2 樓底 2,500 mm 依專案主檔紀錄，不能靠肉眼從營銷／工作 JPG 驗證。
+- **六個原件（全部逐 byte 保留；與 `output/08_原圖則/` 及用戶 Downloads 原件 SHA-256 一致）**：
+  | # | 原件 | 格式／尺寸／bytes | SHA-256（前 12…後 8） |
+  |---|---|---|---|
+  | 01 | `恒順園9座.png` | PNG RGBA 334×729 · 186,710 | `3722ec7f88bd…e031ea2` |
+  | 02 | `恒順園9座.jpg` | JPEG RGB 954×1098 · 134,897 | `83a57e959872…647df0c8` |
+  | 03 | `原裝圖則_中原_高清.jpg` | JPEG RGB 2048×2048 · 232,024 | `201d21c964c2…b619a7aad` |
+  | 04 | `BD圖則_FLAT-D_標尺寸_20261213.jpg` | JPEG RGB 1297×1041 · 280,388 | `d7eeb1a0680c…c5165cd3f0c` |
+  | 05 | `BD圖則_BlocksII-III_標準層.jpg` | JPEG RGB 2304×1728 · 596,327 | `3f4cdae9f741…f7e21fa1` |
+  | 06 | `屯門-恆順園-全部期數-9座.pdf` | PDF 2 頁 · 2,312,088 | `c9d81830b2d6…fd2b2f02` |
+  原件合共 **3,742,434 bytes（約 3.74 MB）**；5 圖像 1,430,346 bytes＋PDF 2,312,088 bytes。
+- **衍生檔案（非原件，已標明）**：`PDF頁面預覽/…頁1_預覽.png`（2000×1940）、`…頁2_預覽.png`（2000×1222）— 由原 PDF 以 PDFium 2× 渲染；`00_原圖則_索引總覽.jpg`（2400×2180，977,566 bytes）。網站以優化 WebP 顯示（`assets/img/originals/`），原件 PNG/JPG 可供下載／另開。
+- **核對**：`site/assets/originals/` 已複製 11 個存檔檔案（6 原件＋索引＋2 預覽＋存檔版說明＋SHA256SUMS），全部與 `output/08_原圖則/` byte-identical；`SHA256SUMS_原圖則.txt` 10 項逐一核對通過。原始下載檔及 `output/` 沒有被改動。
+- **來源說明兩版本**：`assets/originals/來源及使用說明_05_原圖則.md` 為 2026-12-22 整理時的快照（原文保留，內文「沒有公開上載」指當時狀態）；`assets/downloads/Sage-and-Oak_05_原圖則_來源及使用說明.md` 為網站版：逐字保留原文，只把「沒有公開上載」一段按用戶其後指示更新為「已隨網站於 GitHub Pages 展示，僅作個人項目來源紀錄」，並加發佈附註。ZIP 內的說明為網站版；ZIP 的 SHA256SUMS 對應存檔版，故網站版 md 與存檔版雜湊不同屬預期。
+- **版權與使用限制**：原件含水印／聲明及 BD 資料，版權屬中原地產／屋宇署等原權利人；按業主指示公開展示，**不可當作公有領域、另行轉載或作商業用途**；只供個人項目來源參考。原圖不可作量度、訂造、施工、驗收、法律或按揭用途；BD FLAT-D 是帶註記工作副本、非屋宇署核證副本；法定用途請向屋宇署 BRAVO 申請正式副本。原件水印、註解、掃描斜度／模糊全部保留。
+- **下載**：`assets/downloads/Sage-and-Oak_05_原圖則_參考包.zip`（六個原件＋網站版來源說明＋SHA256SUMS；1,867,812 bytes）；亦可於 `originals.html` 逐張下載原件、原 PDF、預覽 PNG、索引 JPG、SHA256SUMS。
+- **首頁**：`index.html` 新增 `.originals-teaser`（「05 原圖則 · 原始參考存檔 — 由原圖開始，保留來源。」）連到 `originals.html`；全站頂部導覽（index／3d／vr／drawings／originals／404）與頁腳（index／3d／drawings／originals）已加入 **05 原圖則**；`vr.html` 無頁腳故只更新頂部導覽；404 文案更新為五個地方。
+
+## 05 原圖則驗證（最終一輪）
+
+- **`test_originals.cjs`：26/26 PASS** — 存檔檔存在；桌面 title／單一 h1／landmarks／fonts self-hosted／零外部請求；頂部導覽 5 項、目前頁 `05 原圖則`、頁腳連結；5 圖像卡＋2 PDF 預覽卡＋10 個原件燈箱觸發；notice 必讀字句（原圖 ≠ R2…／兩房／非核證副本／水印／不可量度／BRAVO）；`<details>` 含 ≥10 個 64 位 SHA-256；全部圖片載入、reveals 14/14；頁內引用 23 個 asset URLs 全部 200；原件卡燈箱（原 PNG、標題、下載／另開連結）、Escape 關閉；PDF 卡燈箱（優化 lg WebP、原 PNG 連結）；關閉按鈕；零 console/network 錯誤。首頁導覽 5 項（wide）＋footer＋teaser 載入；3d／vr／drawings／404 導覽 5 項、無橫向溢出；3d 與 vr smoke：R2 GLB ready；手機 390×844：原圖則單欄、無溢出、選單 popover 5 項、全頁圖片載入、reveals 14/14、零錯誤。
+- **`test_pages.cjs`：39/39 PASS**（手機選單斷言更新為 5 連結含 05 原圖則；R2 其他不變）。
+- **`test_mobile_apps.cjs`：14/14 PASS**（R2 3D 圖層與單欄、VR 觸控環視／搖桿步行／傳送）。
+- 3D／VR 完整 R2 測試（28/28、25/25）在 nav 變更前已通過；nav 變更後 `test_originals` 已做 3D／VR GLB ready＋零錯誤 smoke，頁面無其他改動。
+- **總站體積**：加入 05 原圖則後 **34.78 MB**（161 files；R2 為 23.02 MB；原圖則存檔原件＋索引＋PDF 預覽＋ZIP 約 11.8 MB，屬離線存檔本質，超出最初 R2 的 <25 MB 理想值；瀏覽原圖則頁只載入約 1.24 MB 優化 WebP 以內，原件只在放大／下載時讀取）。
+- **截圖**：`work/web/shots/originals-desktop.png`、`originals-full-desktop.jpg`、`originals-dialog.png`、`mobile-originals.png`、`mobile-originals-menu.png`、`mobile-originals-full.jpg`、`index-hero-desktop.png`（已刷新，顯示 05 導覽）、`index-originals-teaser.png`。
