@@ -51,6 +51,7 @@ site/
 - 06保留完整release facts（R4/R3/R2/R1/R0、R3.1/R3.2）；首頁保持evergreen。R4 HOLD：型號／尺寸／水電／預算待選型及現場覆尺；未確認不可訂貨、鑽孔、封牆或施工。
 - 所有內容只描述設計概念／provision，不構成施工批准、報價或訂單。
 - **CAD底圖版本：** `assets/cad/` 四檔逐byte同 Hermes `01_FreeCAD` 原件一致；係2026-12-21原始整理版，供列印、二維編輯及沿革對照；唔係最新R4機電／施工圖。下載不需改動任何原檔。
+- **物業顯示名稱（2026-12-24更新）：** 全站 authored pages／metadata 統一用 **`香港 · 恒順園 9 座 中層 D室`**（首頁可見位置行、首頁／05原圖則meta、05 lead、04 R2沿革備註、manifest）；舊「9D」顯示字樣不再用於現行頁面。第三方原圖、05 archive、downloads內既有歷史存檔原文保持byte-identical，不重寫原件。
 
 ## 驗證（2026-12-23）
 - **`work/web/test_v2.cjs` 整合驗收：64/64 PASS**（log `work/web/test_v2_run.log`，結果 `test_v2_results.json`）：
