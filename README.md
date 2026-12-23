@@ -71,5 +71,5 @@ site/
 
 ## 上線
 - Repo: https://github.com/sailingkay/flat-plan-3d ｜Live: https://sailingkay.github.io/flat-plan-3d/
-- v2 redesign commit: `TBD_FINAL_COMMIT`；Pages build/live verification及Hermes存檔見交付紀錄。
+- v2 redesign commit: **`7ca3287faf5063e80d7c5e16e8ea746ddf4310b5`**（README／存檔紀錄更新另見其後 docs commit）；Pages build/live verification及Hermes存檔見交付紀錄。
 - 舊 Hermes folders 11(R4)、12(06更新紀錄)、13(首頁清理)保留；v2新交付另存 `14_網站重設計_日光家居誌_手機優先`。
