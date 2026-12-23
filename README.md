@@ -19,7 +19,7 @@
 | **01 `index.html`** | curated lookbook：Opening（暖光引言、1句定位、主視覺、3房/2衛/60.5m²）→ 先看整體（俯視／南向／海報三個正確 lightbox）→ 設計重點4則短故事 → 五色材質色板 → 深松綠探索／下載 → 可展開設計假設。**390×844 高度 7,187 CSS px（約8.5屏），由 R4.2 的 14,317px 減半**；H1 34.12px（舊68.25px），首屏已見主 CTA 及主視覺，body 17px。首頁維持 evergreen：凡 R4 release-note／E32／D4／BW-01 詳細講解、R3 review section一律不在首頁，集中06及圖則頁。 |
 | **02 `3d.html`** | 日光封面＋tap-to-load：未按 `#start-3d` 前只載入 poster／CSS／fonts／site.js，**不 fetch viewer.js、vendor 或 GLB**；按下才 dynamic import，顯示進度，成功後才進入 interactive canvas。手機 stage 約58.5svh、精簡房名熱點、7個視角 preset可橫掃、工具收在 `<details id="tools">`（≥1180px自動展開為 sticky rail）。保留 `window.__viewer`、九個熱點/房間、圖層、wall alpha、MEP `?mep=1`、room card copy；GLB/import失敗有原頁 error card＋retry，靜態 fallback links。 |
 | **03 `vr.html`** | 新 `vr.css`（不再用 viewer.css）＋ `assets/js/v2_vr/entry.js` gate；封面先列三招觸控：拖曳環視／搖桿步行／房名傳送，主 CTA `開始第一身導覽`，首次載入約7.7MB按下才下載。按後直接載入，不再有舊長篇 welcome modal；`#vr-help` 保留操作說明、桌面鍵盤、WebXR 及 HOLD caveat。行走時 HUD 精簡、joystick／waypoints／工具不重疊、不遮 dock；保留 touch look／joystick／9 transmission／collision／WASD/QE/數字鍵/R、`window.__vr` 及 XR fallback。 |
-| **04 `drawings.html`** | `drawings.css`：短 hero＋主要下載 CTA（合併6頁PDF、B-01 PDF、R4 notes）；師傅 register rail（桌面）；mobile filter tabs 可橫掃、48px、selected 不只靠顏色；每張 A3 sheet card有preview、purpose、key specs、visible hold/condition及fullwidth PDF/PNG下載；6 groups/6 cards/6 tabs保持。R4 `#r4-review` spotlight含B-01、E32/D4/BW-01、R3沿用、HOLD/預算；詳細資料入 fold。COMPLETE SET 6 controls全留卡內。`#drawing-dialog` 正確 preview。 |
+| **04 `drawings.html`** | `drawings.css`：短 hero＋主要下載 CTA（合併6頁PDF、B-01 PDF、R4 notes）；師傅 register rail（桌面）；mobile filter tabs 可橫掃、48px、selected 不只靠顏色；每張 A3 sheet card有preview、purpose、key specs、visible hold/condition及fullwidth PDF/PNG下載；6 groups/6 cards/6 tabs保持。**`#cad-base` 原始 CAD 整理底圖**（2026-12-23加入）：FreeCAD/DWG→CAD原始整理版 A3大圖可點擊放大，附 PDF／R2010 DXF／原生 FCStd 三大下載卡及 optional PNG；hero軟連結＋桌面 register `CAD` row可跳轉；清楚標明係2026-12-21原始底圖、不含其後R4/R3修訂、不是最新施工圖。** R4 `#r4-review` spotlight含B-01、E32/D4/BW-01、R3沿用、HOLD/預算；詳細資料入 fold。COMPLETE SET 6 controls全留卡內。`#drawing-dialog` 正確 preview。 |
 | **05 `originals.html`** | `originals.css`：日光 archive cover、短hero、amber「原圖 ≠ R4 設計圖 ≠ 施工圖」notice、archive docket、5張 large document cards＋2張PDF previews、provenance/manifest及可展開SHA／法務細節。原件／ZIP／PDF／索引圖等11檔全部 byte-identical；10個 preview trigger沿用；原圖是第三方參考，不是Sage & Oak設計。 |
 | **06 `releases.html`** | `releases.css`：淺霧 hero＋R4 render；版本 jump chips可橫掃；**R4最新版預設展開**（4項改動、metrics、budget、HOLD、下載、commits）；**R3/R2/R1/R0為 native `<details class="fold rel-fold">` 預設收起**，summary有版本、完整標題、日期、狀態tag。`site.js` hash helper會自動打開目標 fold並scroll；`#r4 #r3 #r2 #r1 #r0 #patch-notes #r3-1 #r3-2`保留。R3.1/R3.2網站修正、版本紀律、全部7下載保持。 |
 | **404 `404.html`** | 日光 plan icon＋404大字、返回首頁／3D／圖則大 links、六項dock；`noindex`；GitHub Pages真實404。 |
@@ -39,6 +39,7 @@ site/
     v2_vr/entry.js（新 VR tap-to-load gate）、spatial-data.js（未改）
   assets/model/flat-plan.glb（未改）
   assets/data/mep.json、assets/downloads/（16）、assets/drawings/（13）、assets/originals/（11）、assets/vendor/（7）、assets/fonts/（106）全部未改。
+  assets/cad/（4 new, byte-identical copies from Hermes 01_FreeCAD）：平面方案_整理圖_A3.pdf（155,060）、平面方案_整理版_R2010.dxf（278,347）、平面方案_可編輯平面圖.FCStd（824,016）、平面方案_整理圖_A3.png（397,637；3307×2338 preview）。
 ```
 - 舊 `site.css` 的 R1–R4 累積 overrides、`.r4-section`/`.r3-section` CSS 已由新基礎取代；頁面不再引用舊 header/menu/reveal classes。
 - 無新增 framework、npm runtime、CDN、外部圖床、analytics、cookies。
@@ -49,6 +50,7 @@ site/
 - GLB、MEP json、13 drawings、16 downloads、11 originals（archive ZIP `1,867,812 bytes` SHA前16 `ba6827f52a4c7f92`）、model、data、vendor、fonts逐檔SHA與R4.2 baseline一致。
 - 06保留完整release facts（R4/R3/R2/R1/R0、R3.1/R3.2）；首頁保持evergreen。R4 HOLD：型號／尺寸／水電／預算待選型及現場覆尺；未確認不可訂貨、鑽孔、封牆或施工。
 - 所有內容只描述設計概念／provision，不構成施工批准、報價或訂單。
+- **CAD底圖版本：** `assets/cad/` 四檔逐byte同 Hermes `01_FreeCAD` 原件一致；係2026-12-21原始整理版，供列印、二維編輯及沿革對照；唔係最新R4機電／施工圖。下載不需改動任何原檔。
 
 ## 驗證（2026-12-23）
 - **`work/web/test_v2.cjs` 整合驗收：64/64 PASS**（log `work/web/test_v2_run.log`，結果 `test_v2_results.json`）：
@@ -68,6 +70,7 @@ site/
   - Viewer：patched legacy desktop suite **32/32**（click gate後）；throttled／GLB blocked／module blocked／GLB retry／WebGL failure path、320/360/390/768/1024/1180、mobile `?mep=1`；`v2_viewer/states_run.log`、shots。
   - VR：clean rerun **mobile82/82 + desktop63/63 + loading/retry9/9**，390×844、844×390 landscape、1440×900、touch drag/joystick/9 teleports/help/error；`v2_vr/` logs、shots。備註：`window.__vr.meshes`回報2852個scene primitives；設計文件2,074是GLB node/object count，不可直接當同一量；headless SwiftShader重負載有時序flake，clean sequential run通過。
 - **測試沿革：** `work/web/` 舊 `test_pages.cjs`、`test_releases.cjs`、`test_originals.cjs`、`test_3d.cjs`、`test_vr*.cjs` 針對 R4.2 舊 markup（例如 `.rel-entry`／`.site-header`／自動載入3D）；已由 `test_v2.cjs` 及各自 `v2_*` 專項測試取代作 v2 驗收，舊檔與舊 log 保留作歷史，不應對新站重跑並當成回歸。
+- **2026-12-23 CAD 加入後：** 新 `work/web/test_v2_cad.cjs` **15/15 PASS**（四檔byte-identical、三下載卡名稱/href/大小、原文事實/版本提醒、390/768/1440版面、native lightbox開啟PNG3307×2338＋PDF action、四個URL200、原本6 tabs/cards/groups/bundle/filter保持）；全站 `test_v2.cjs` 再跑 **64/64 PASS**（`work/web/test_v2_after_cad.log`）。Drawings手機高度變成約16,689px（多咗 CAD內容，仍無overflow）。 
 
 ## 上線
 - Repo: https://github.com/sailingkay/flat-plan-3d ｜Live: https://sailingkay.github.io/flat-plan-3d/
