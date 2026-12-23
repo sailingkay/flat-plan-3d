@@ -4,11 +4,11 @@
 
 > **R4 · 2026-12-22 · 主廁電動清洗坐廁（暖座／溫水清洗／暖風，provision only）**：業主指示主廁改電動清洗坐廁。R4 在 R3 基礎上只新增主廁 **電動清洗座蓋**（保留原有壁掛陶瓷座廁／水箱輪廓；暖座圈、後置主機、掀開上蓋、不銹鋼清洗桿、暖風出口、側控面板只屬代表性幾何，**不是任何品牌型號施工圖**）。新增專用 **E32 防水13A插座（主衛東牆、坐廁南側、z1,100 暫定、IPX4 或更高按型號）＋ D4 獨立16A RCBO、2.5 mm² 銅線**；在用回路 15→16、20位DB備用5→4。新增 **BW-01 食水支路**：只接食水，經角閥／濾網／防回流／加強軟管。全屋 **69 個 MEP 點、GLB 2,074 網格、室內圖層1,584**。R4 仍待選定型號、實測座蓋尺寸／鉸鏈孔距／電源線／水壓及持牌電工／水喉確認；未計入原 R1 基準的暫估增項約 HKD6,000–17,500+（設備＋水電），詳見 B-01 及網站下載 R4 notes。
 >
-> **歷史**：R0（2026-12-21）初次概念協調 → R1（2026-12-21）次臥二拆玻璃隔斷／衣櫃間房牆＋+220 mm 榻榻米地台＋趟門、次臥一上下格床 → R2（2026-12-22）樓底由 2.70 m 假設更正為 2,500 mm（衣櫃 2,455、下層褥面 395、上層 1,520、FCU 2,060–2,360、EF 2,440 等，R2 檢討表／R2 說明保留於 downloads 作歷史） → **R3（2026-12-22）本頁現行版：天花分層＋人體工學＋收口精修**。
+> **歷史**：R0（2026-12-21）初次概念協調 → R1（2026-12-21）次臥二拆玻璃隔斷／衣櫃間房牆＋+220 mm 榻榻米地台＋趟門、次臥一上下格床 → R2（2026-12-22）樓底由 2.70 m 假設更正為 2,500 mm（衣櫃 2,455、下層褥面 395、上層 1,520、FCU 2,060–2,360、EF 2,440 等，R2 檢討表／R2 說明保留於 downloads 作歷史） → R3（2026-12-22）天花分層＋人體工學＋收口精修 → **R4（2026-12-22 深夜；12-23 00:37 HKT 完成上線）主廁電動清洗坐廁 provision，為現行版本**。
 >
-> 概念視覺化，並非施工圖、報價或銷售依據。原始 DWG 保持不變；牆高、物料、燈光、機電點位均為設計假設。**R3 屬桌面精修，待現場雷射覆尺、天花分層、樑底及承辦商確認，未確認不可落單、訂造或開工。**
+> 概念視覺化，並非施工圖、報價或銷售依據。原始 DWG 保持不變；牆高、物料、燈光、機電點位均為設計假設。**R4 主廁清洗座蓋屬 provision only；R3 基線屬桌面精修。全部待現場雷射覆尺、型號確認、天花分層、樑底及持牌承辦商核實，未確認不可落單、訂造、鑽孔、封牆或開工。**
 
-## R3 數字一覽（mm，主層完成地面 FFL0 起計之絕對高度）
+## R3 基線 × R4 現行數字一覽（mm，主層完成地面 FFL0 起計之絕對高度；R4 沿用 R3 樓底／天花／床位／衣櫃／書檯／趟門，只改主衛座廁及新增 E32／D4／BW-01）
 
 | 項目 | R3 現行值 | 備註 |
 |---|---|---|
@@ -22,7 +22,8 @@
 | MEP | 69 點：電制 33（含E32）、開關 11、網口／AP 9、水機／食水 4（含BW-01）、冷氣 6、通風 6；全部 z ≤ 2,450 mm；`ceiling_design_assumptions` 另列天花分層假設 | R4 六頁圖則（REV R4，E-01含E32、E-02含D4）、合併 PDF、JSON69點、R4 機電協調說明、B-01主廁安裝協調圖；R3 notes/review保留歷史 |
 | 模型／面積 | GLB **7,716,428 bytes**（≈7.72 MB）、**2,074** 網格節點、70 材質、raw maxY 2.500；圖層 **64／48／1,584／378＝2,074** | 面積約 60.5 m² 不變；碰撞沿用不變腳印（62 點室內多邊形＋28 障礙） |
 
-### 未決／HOLD／可選（未計入基準；R3 修正屬零或中性成本，未改原報價）
+### 未決／HOLD／可選（未計入基準；R3 修正屬零或中性成本，R4 座蓋及水電為暫估新增，未改原 R1 Excel）
+- **R4 主廁電動清洗坐廁：** provision only；座蓋型號／外廓／鉸鏈兼容、淨空、電源線、E32 IP、D4線路、水壓／濾網／防回流待選型及現場覆尺。暫估新增約 HKD6,000–17,500+（設備＋D4/E32＋食水支線安裝）；未包括拆牆／重造洗手台／瓷磚修補；一體式智能坐廁另案。
 - **趟門聲學升級**：建議一次過加選，+約 HKD 2,000–4,500，未計基準；任何縮窄門底縫方案必須保留有效回風。
 - **供電 63A 暫定／HOLD**：須註冊電工實測總掣、主線、電錶及向管理處確認；7.2 kW 電磁爐＋3.0 kW 水機＋冷氣輸入可能超載。D3 4.0 mm² 屬保守設計（非錯誤）；改 2.5 mm² 須就連續負載、散熱、壓降及端子容量書面覆核。
 - **ODU-01 4HP 平台／承重／拓樸**：尺寸、重量、鏽蝕、膨脹螺絲、可達性、排水及法團／富城／MWCS 審批未核；未批不可買機、訂支架、搭棚或開工。「客廳獨立 1 拖 1＋房間 1 拖 2/3」單點故障替代方案未計基準、未寫入模型。
@@ -34,24 +35,26 @@
 ## 頁面
 | 檔案 | 內容 |
 |---|---|
-| `index.html` | 首頁：R3 hero／敍事（R1→R2→R3 歷史）；**R3 精修** section（id `r3`）：深綠 **「結構樓底 2,500 ≠ 完成假天花」三格天花分層帶**（A 浴室假天花 2,250／B AP 2,440 條件式／C FCU-01～04 2,030–2,330 逐機量障礙）＋3 張 R3 卡片（衣櫃 2,400＋裁切封板／書檯 962／E21 540；趟門 2,316、內嵌暗古銅凹槽拉手只凸約 4 mm；超矮床 +350／+1,420／≤120／890／340·≥320／1,080）＋12 格數字摘要＋HOLD 註記；R3 三視圖、海報、平面索引 SVG、流程、師傅圖則預覽、**05 原圖則 teaser**、免責、CTA。 |
-| `3d.html` | three.js r187 互動 3D：R3 GLB 7.6 MB／2,074 網格／70 材質；圖層 64／48／1,584／378；69 個 R4 MEP 點位疊加（`?mep=`）；R3 精修 label、rail 說明與房間卡（客廳 2,400＋50–100 封板、次臥一 +350／890／+1,420／≤120／340／1,080、次臥二 2,400＋裁切封板／962／540／520／內嵌暗古銅凹槽拉手）。 |
-| `vr.html` | 第一身導覽＋WebXR-ready；R3 GLB、相同步行碰撞（衣櫃牆／趟門／上下格床／木梯 footprints 不變）；R3 welcome／note 更新（結構 2,500 為假設、浴室假天花 2,250 暫定、FCU 再降 30、床褥上限 ≤120 等）。 |
-| `drawings.html` | R3 師傅圖則庫：6 A3 PDF＋6 PNG＋合併 6 頁 PDF；**R3 精修 callout**（`#r3-review`，天花分層／人體工學／收口，下載 R3 檢討表 PDF＋PNG 燈箱）；E-01 電位、E-02 11 開關 Z1–Z11、S08 明裝定案 1,420、E21 540、D06 520；N-01 AP 2,440 條件式明裝；W-01 WM-01 換芯 NET 淨空／HOLD；A-01 FCU 2,030–2,330、FCU-03 南牆 1.36 m 沿用 R2 只降 30、逐機樑底淨空、ODU HOLD；V-01 EF 2,250、TG-03、聲學升級、Ø200／Ø150、WM 淨空；下載 R3 MEP JSON、R3 說明、R3 檢討表 PDF；R2 歷史連結保留。 |
-| `originals.html` | **05 原圖則 · 原始參考存檔**（2026-12-22 新增，第五個頂層頁；不屬 R3 設計、原件不變）：5 張第三方圖像卡＋全座 PDF 兩頁預覽＋原件燈箱；醒目 notice 已更新為 **「原圖 ≠ R3 設計圖 ≠ 施工圖」**、原裝兩房 vs 現行 R3（源自 R1→R2→R3 設計師新三房平面）；全文 current 連結指向 R3 說明／R3 檢討表／`drawings.html#r3-review`／`index.html#r3`。 |
-| `404.html` | 自訂找不到頁面（導覽 5 項）；`favicon.svg`、`site.webmanifest`（R3 描述）。 |
+| `index.html` | 首頁：R4 hero／敍事＋**R4 主廁電動清洗坐廁 provision** section（id `r4`：新主衛渲染、E32／D4／BW-01／HOLD／預算）；**R3 精修（R4沿用）** section（id `r3`）：深綠 **「結構樓底 2,500 ≠ 完成假天花」三格天花分層帶**（A 浴室假天花 2,250／B AP 2,440 條件式／C FCU-01～04 2,030–2,330 逐機量障礙）＋3 張 R3 卡片（衣櫃 2,400＋裁切封板／書檯 962／E21 540；趟門 2,316、內嵌暗古銅凹槽拉手只凸約 4 mm；超矮床 +350／+1,420／≤120／890／340·≥320／1,080）＋12 格數字摘要＋HOLD 註記；R3 三視圖、海報、平面索引 SVG、流程、師傅圖則預覽、**05 原圖則 teaser**、免責、CTA。 |
+| `3d.html` | three.js r187 互動 3D：R4 GLB 7.72 MB／2,074 網格／70 材質；圖層 64／48／1,584／378；69 個 R4 MEP 點位疊加（`?mep=`）；R3 精修 label、rail 說明與房間卡（客廳 2,400＋50–100 封板、次臥一 +350／890／+1,420／≤120／340／1,080、次臥二 2,400＋裁切封板／962／540／520／內嵌暗古銅凹槽拉手）。 |
+| `vr.html` | 第一身導覽＋WebXR-ready；R4 GLB、相同步行碰撞（衣櫃牆／趟門／上下格床／木梯 footprints 不變）；R3 welcome／note 更新（結構 2,500 為假設、浴室假天花 2,250 暫定、FCU 再降 30、床褥上限 ≤120 等）。 |
+| `drawings.html` | R4 師傅圖則庫：6 A3 PDF＋6 PNG＋合併 6 頁 PDF；**R3 精修 callout**（`#r3-review`，天花分層／人體工學／收口，下載 R3 檢討表 PDF＋PNG 燈箱）；E-01 電位、E-02 11 開關 Z1–Z11、S08 明裝定案 1,420、E21 540、D06 520；N-01 AP 2,440 條件式明裝；W-01 WM-01 換芯 NET 淨空／HOLD；A-01 FCU 2,030–2,330、FCU-03 南牆 1.36 m 沿用 R2 只降 30、逐機樑底淨空、ODU HOLD；V-01 EF 2,250、TG-03、聲學升級、Ø200／Ø150、WM 淨空；下載 R3 MEP JSON、R3 說明、R3 檢討表 PDF；R2 歷史連結保留。 |
+| `originals.html` | **05 原圖則 · 原始參考存檔**（2026-12-22 新增，第五個頂層頁；不屬現行 R4 設計、原件不變）：5 張第三方圖像卡＋全座 PDF 兩頁預覽＋原件燈箱；醒目 notice 已更新為 **「原圖 ≠ R3 設計圖 ≠ 施工圖」**、原裝兩房 vs 現行 R3（源自 R1→R2→R3 設計師新三房平面）；全文 current 連結指向 R3 說明／R3 檢討表／`drawings.html#r3-review`／`index.html#r3`。 |
+| `releases.html` | **06 更新紀錄 · Release Notes & Revision Ledger**（2026-12-23 新增，第六個頂層選單；全站 header 6 項、footer 6 目的地）：hero現行R4＋「每一次修訂，都留下理由。」；設計修訂由新到舊 **R4 → R3 → R2 → R1 → R0**（日期、tags、改動、metrics、HOLD、下載）；網站熱修 **R3.1燈箱／R3.2 COMPLETE SET**；版本紀律。 |
+| `releases.css` | 06 更新紀錄頁專用樣式（深森綠＋金 hero、暖象牙紙 ledger、R4 terracotta accent、R3 teal、patch cards、6-width responsive）。 |
+| `404.html` | 自訂找不到頁面（導覽 6 項）；`favicon.svg`、`site.webmanifest`（R4 描述）。 |
 | `assets/css/originals.css` | 05 原圖則頁與首頁 provenance teaser 樣式。 |
 
 ## 目錄（摘要）
 ```
-site/  index.html·3d.html·vr.html·drawings.html·originals.html·404.html·README.md
- assets/css/   site.css（含 R3 天花分層帶／facts／note）、originals.css、viewer.css、fonts.css
+site/  index.html·3d.html·vr.html·drawings.html·originals.html·releases.html·404.html·README.md
+ assets/css/   site.css（含 R4 owner-upgrade／R3 天花分層帶／facts／note）、originals.css、releases.css、viewer.css、fonts.css
  assets/js/    site.js（燈箱：drawing-dialog、orig-dialog）、viewer.js、vr.js、spatial-data.js
- assets/img/   R3 hero／top／south／poster／poster-lg／detail-*／r3-bunk／r3-tatami／r3-door／r3-review／grain；originals/ 為 05 原圖則優化 WebP
+ assets/img/   R4 hero／top／south／poster／poster-lg／detail-*／r4-bidet／r4-bidet-lg／r4-b01／r3-bunk／r3-tatami／r3-door／r3-review／grain；originals/ 為 05 原圖則優化 WebP
  assets/drawings/ R3 6 PDF＋6 PNG＋合併 6 頁 PDF（與 output/04_裝修師傅圖 逐 byte 相同）
  assets/data/  mep.json（R4 69 點＋ceiling_design_assumptions）
  assets/originals/ 05 原圖則 11 個存檔檔（byte-identical to output/08_原圖則；未受 R3 影響）
- assets/downloads/ R3 poster A4 PDF/JPG、R3 review sheet PDF/PNG、R3 MEP JSON、R3 notes、R2 歷史 notes/review、R1 notes、05 參考包 ZIP、05 來源說明（網站版）、keyplan PDF
+ assets/downloads/ R4 poster A4 PDF/JPG、R4 B-01 PDF/PNG、R4 MEP JSON、R4 notes、R3 歷史 notes/review、R2 歷史 notes/review、R1 notes、05 參考包 ZIP、05 來源說明（網站版）、keyplan PDF
  assets/fonts/ 子集 WOFF2（90 files，約 4.95 MB；self-hosted OFL）
 ```
 
@@ -79,3 +82,9 @@ site/  index.html·3d.html·vr.html·drawings.html·originals.html·404.html·RE
 - **WebXR 未經實體頭顯測試**（只驗證降級狀態、接口、第一身模式）；headless SwiftShader 約 1–2 fps；GLB 約 2,800+ draw calls，低階手機可能較吃力。
 - `output/01_FreeCAD` 之整理圖底圖沿用原 DWG；R3 只精修高度與收口，平面不變。05 原圖則頁 notices 所述原圖與現行 R4 無關，原件不因版本更新。
 - 截圖／log 位於 `work/web/shots/`、`work/web/test_*_run.log`、`vr_r3_final.log`、`shoot_r3.log`；輔助腳本：`work/web/build_assets.py`（R3 WebP／海報／review）、`apply_r3_copy.py`＋`apply_r3_copy_viewer.py`、`apply_r3_drawings.py`、`rename_r2_to_r3.py`、`update_r3_tests.py`、`patch_r3_*.py`、`shoot_r3.cjs`、`test_originals.cjs`、`build_originals.py` 等。
+
+## 06 更新紀錄（2026-12-23）
+- **第六個頂層 menu：** `01首頁`／`02互動 3D`／`03VR導覽`／`04師傅圖則`／`05原圖則`／`06更新紀錄`；所有舊頁 header、有 footer 的頁面及 404 均已加入，`site.js` 自動量度：≥1024px 顯示六項 inline，860px以下自動收成 popover；手機 popover 六項全部在 viewport 內。
+- **`releases.html`：** 內容由 root 撰寫，資料源自 `output/10_R3精修`、`11_R4`、R2/R3/R4 docs及網站 commit 歷史；不是新設計版本，現行仍 R4。
+- **`test_releases.cjs`：25/25 PASS** — 靜態檔、single h1/main、六項header current、footer6、ledger R4→R0順序、2 patch cards、R4/R3/R2/R1/R0內容、7下載200、anchor valid、reveal、6 widths no overflow/no collapsed desktop、mobile popover六項＋關閉、R4 entry/button fit390、七頁導航全部六項。全部截圖 `work/web/shots/releases-*.png`／`mobile-releases*.png`。
+- **舊測試更新：** `test_originals.cjs` 五→六項，**27/27 PASS**；`test_pages.cjs` 手機 menu六項，見 `work/web/test_pages_releases_nav.log`。

@@ -1,7 +1,7 @@
 {
   "name": "Sage & Oak｜森綠 · 橡木之居",
   "short_name": "Sage & Oak",
-  "description": "由一張 2D 平面圖重建的三房雙衛室內概念提案：互動 3D、VR 導覽、師傅圖則、A4 海報與 05 原圖則參考存檔。R4 · 2026-12-22 · 主廁電動清洗坐廁 provision：暖座／溫水清洗／暖風，E32 防水插座＋D4 獨立回路＋BW-01 食水支路；沿用 R3 樓底 2,500、天花分層與人體工學修訂；型號、尺寸、水電待定。",
+  "description": "Sage & Oak 森綠 · 橡木之居｜R4 主廁電動清洗坐廁 provision｜恒順園9座9D概念方案：互動3D、VR、R4師傅圖則、05原圖則及06更新紀錄（R0→R4）。",
   "lang": "zh-Hant",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -10,6 +10,11 @@
   "background_color": "#061410",
   "theme_color": "#061410",
   "icons": [
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
