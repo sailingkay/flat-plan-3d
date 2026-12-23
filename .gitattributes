@@ -1,0 +1,10 @@
+# Preserve delivered CAD/drawing binaries byte-for-byte (DXF is text but must keep original CRLF).
+assets/cad/** -text -diff
+assets/drawings/** -text -diff
+*.pdf binary
+*.png binary
+*.webp binary
+*.glb binary
+*.woff2 binary
+*.FCStd binary
+*.dxf binary
