@@ -1,4 +1,4 @@
-﻿/* Sage & Oak — interactive 3D viewer (three.js r187, locally vendored) */
+/* Sage & Oak — interactive 3D viewer (three.js r187, locally vendored) */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -16,6 +16,9 @@ const canvas = $('#scene3d');
 const loadingEl = $('#loading');
 const errorEl = $('#error');
 const errorText = $('#error-text');
+const errorTitleEl = $('#error-title');
+const toolsEl = $('#tools');
+const stageTopEl = $('.stage__top');
 const statusEl = $('#viewer-status');
 const hotspotsEl = $('#hotspots');
 const roomCard = $('#room-card');
@@ -71,10 +74,20 @@ let lastFrame = performance.now();
 const hotspotButtons = new Map();
 
 function setStatus(text) { if (statusEl) statusEl.textContent = text; }
-function showError(message) {
+const DEFAULT_ERROR_TITLE = '模型暫時未能載入';
+function showError(message, title) {
   loadingFailed = true;
   if (loadingEl) loadingEl.classList.add('is-done');
-  if (errorEl) { errorEl.hidden = false; if (errorText && message) errorText.textContent = message; }
+  if (stage) {
+    stage.classList.remove('is-booting', 'is-loading', 'is-loaded');
+    stage.classList.add('is-error');
+    stage.dataset.state = 'error';
+  }
+  if (errorEl) {
+    errorEl.hidden = false;
+    if (errorTitleEl) errorTitleEl.textContent = title || DEFAULT_ERROR_TITLE;
+    if (errorText && message) errorText.textContent = message;
+  }
   setStatus('模型載入失敗。');
 }
 
@@ -237,6 +250,8 @@ function onModelLoaded(gltf) {
 
   loaded = true;
   stage.dataset.ready = 'true';
+  stage.dataset.state = 'ready';
+  stage.classList.remove('is-booting', 'is-loading', 'is-error');
   stage.classList.add('is-loaded');
   stageCol.classList.add('is-loaded');
   setStatus(`模型已載入：${meshes} 個網格物件。`);
@@ -270,7 +285,7 @@ function loadModel() {
     else if (evt && evt.loaded) setProgress(Math.min(95, (evt.loaded / 6807560) * 100));
   }, (err) => {
     console.error('GLB load failed', err);
-    showError('未能讀取 assets/model/flat-plan.glb。請檢查網絡後重試；若你以 file:// 開啟，請改用本機 HTTP 伺服器或線上網址。');
+    showError('未能讀取 assets/model/flat-plan.glb。請檢查網絡後重試；若你以 file:// 開啟，請改用本機 HTTP 伺服器或線上網址。', DEFAULT_ERROR_TITLE);
   });
 }
 
@@ -394,7 +409,17 @@ function updateHotspots() {
     const y = (-_proj.y * 0.5 + 0.5) * stageRect.height;
     const visible = dot > 0 && x > -40 && x < stageRect.width + 40 && y > 30 && y < stageRect.height - 20;
     btn.style.display = visible ? 'inline-flex' : 'none';
-    if (visible) { btn.style.left = x.toFixed(1) + 'px'; btn.style.top = y.toFixed(1) + 'px'; }
+    if (visible) {
+      // Keep the whole chip inside the stage, below the HUD: edge rooms (e.g. 主衛) must not be
+      // clipped on phones, and the top-view 玄關 chip must not cover the R4 badge / HUD buttons.
+      const halfW = btn.offsetWidth / 2 || 29;
+      const halfH = btn.offsetHeight / 2 || 20;
+      const hudBottom = stageTopEl ? stageTopEl.offsetTop + stageTopEl.offsetHeight + 6 : 8;
+      const cx = clamp(x, halfW + 8, Math.max(halfW + 8, stageRect.width - halfW - 8));
+      const cy = clamp(y, hudBottom + halfH, Math.max(hudBottom + halfH, stageRect.height - halfH - 8));
+      btn.style.left = cx.toFixed(1) + 'px';
+      btn.style.top = cy.toFixed(1) + 'px';
+    }
   });
 }
 
@@ -543,6 +568,8 @@ function buildMepOverlay(normalized) {
       syncMepChips();
       // land on the top-down view so the overlay reads like a plan
       if (loaded) flyTo('top', { duration: 0, showInfo: false });
+      // Make the just-enabled overlay discoverable on phones, where the tools panel starts closed.
+      if (toolsEl && !toolsEl.open) toolsEl.open = true;
       setStatus('已開啟 MEP 機電點位疊加。');
     }
   }
@@ -624,7 +651,7 @@ function wireUi() {
     setAutoRotate(!controls.autoRotate);
     if (!controls.autoRotate) setStatus('自動旋轉已關閉。');
   });
-  $('#btn-retry')?.addEventListener('click', () => { window.location.reload(); });
+  $('#btn-retry')?.addEventListener('click', () => { retryLoad(); });
   $('#room-close')?.addEventListener('click', () => { hideRoom(); updateRailRoom(activeView); });
   $$('.switch-input[data-layer]').forEach((input) => input.addEventListener('change', applyLayerVisibility));
   const slider = $('#wall-alpha');
@@ -645,20 +672,53 @@ function wireUi() {
 }
 
 /* ------------------------------------------------------------------ boot */
-function boot() {
-  buildHotspots();
-  wireUi();
+function startExperience() {
+  if (stage) {
+    stage.classList.remove('is-booting', 'is-error');
+    stage.classList.add('is-loading');
+    stage.dataset.state = 'loading';
+  }
+  if (errorEl) errorEl.hidden = true;
+  loadingFailed = false;
+  setStatus('互動 3D 模型正在載入。');
   try {
-    initScene();
+    if (!renderer) initScene();
     loadModel();
   } catch (e) {
     console.error(e);
-    showError('這個瀏覽器似乎未能啟動 WebGL。請更新瀏覽器或啟用硬件加速後再試。');
+    showError('這個瀏覽器似乎未能啟動 WebGL。請更新瀏覽器或啟用硬件加速後再試；你仍可觀看靜態渲染或師傅圖則。', '未能啟動 3D 檢視');
+  }
+}
+
+/* Retry after an error: try the model download again when the scene exists,
+   otherwise re-attempt WebGL start-up. Keeps the explicit gate as the only way in. */
+function retryLoad() {
+  setStatus('正在重新載入 3D 模型。');
+  if (stage) {
+    stage.classList.remove('is-error', 'is-loaded', 'is-booting');
+    stage.dataset.ready = 'false';
+  }
+  if (stageCol) stageCol.classList.remove('is-loaded');
+  if (errorEl) errorEl.hidden = true;
+  if (loadingFailed && renderer && scene && camera && controls) {
+    if (stage) {
+      stage.classList.add('is-loading');
+      stage.dataset.state = 'loading';
+    }
+    loadingFailed = false;
+    setProgress(0);
+    loadModel();
     return;
   }
-  // Debug / test hook (no effect on UI)
+  startExperience();
+}
+
+/* Debug / test hook (no effect on UI). Defined before scene start-up so even a
+   WebGL failure still leaves window.__viewer + retry available. */
+function defineViewerApi() {
   window.__viewer = {
     get ready() { return loaded; },
+    get failed() { return loadingFailed; },
     get state() {
       return {
         activeView, activeRoom, hotspotsVisible,
@@ -679,7 +739,15 @@ function boot() {
     toggleMep: toggleMepCategory,
     toggleLayer(layer, on) { const i = $(`.switch-input[data-layer="${layer}"]`); if (i) { i.checked = on; applyLayerVisibility(); } },
     setWallOpacity(v) { const s = $('#wall-alpha'); if (s) { s.value = String(v * 100); applyWallOpacity(v); } },
+    retry: retryLoad,
   };
+}
+
+function boot() {
+  buildHotspots();
+  wireUi();
+  defineViewerApi();
+  startExperience();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });

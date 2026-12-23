@@ -15,8 +15,8 @@ const statusText = $('#xr-status');
 const veil = $('#vr-veil');
 const loadingEl = $('#vr-loading');
 const errorEl = $('#vr-error');
-const welcomeDialog = $('#vr-welcome');
 const helpDialog = $('#vr-help');
+const root = document.documentElement;
 
 /* ------------------------------------------------------------------ spatial helpers */
 const CIRCLE = Array.from({ length: 16 }, (_, k) => [PLAYER_RADIUS * Math.cos(k * Math.PI / 8), PLAYER_RADIUS * Math.sin(k * Math.PI / 8)]);
@@ -100,7 +100,8 @@ const joy = { active: false, id: null, x: 0, y: 0, cx: 0, cy: 0, radius: 42, el:
 let velF = 0, velS = 0, bobPhase = 0, bobAmp = 0;
 let teleporting = false, ready = false, loadingFailed = false;
 let currentRoom = 'foyer';
-let introDismissed = false;
+let engineStarted = false;
+let modelLoading = false;
 
 let renderer, scene, camera, rig, pmrem, model;
 let controllers = [], ringHits = [], rings = [];
@@ -123,6 +124,17 @@ function updateRoom(force = false) {
   if (roomEl) roomEl.textContent = room.zh;
   if (enEl) enEl.textContent = room.en;
   $$('.vr-chip[data-wp]').forEach((chip) => chip.setAttribute('aria-pressed', chip.dataset.wp === id ? 'true' : 'false'));
+  // Keep the current room's chip visible in the horizontal waypoint strip.
+  const strip = $('#vr-waypoints');
+  const activeChip = strip && strip.querySelector('.vr-chip[aria-pressed="true"]');
+  if (strip && activeChip) {
+    const stripRect = strip.getBoundingClientRect();
+    const chipRect = activeChip.getBoundingClientRect();
+    if (chipRect.left < stripRect.left - 1 || chipRect.right > stripRect.right + 1) {
+      const delta = (chipRect.left - stripRect.left) + chipRect.width / 2 - stripRect.width / 2;
+      strip.scrollTo({ left: Math.max(0, strip.scrollLeft + delta), behavior: 'auto' });
+    }
+  }
 }
 const DIRECTIONS = ['北 N', '東北 NE', '東 E', '東南 SE', '南 S', '西南 SW', '西 W', '西北 NW'];
 function updateCompass() {
@@ -190,6 +202,13 @@ function teleport(w, { animate = true } = {}) {
 }
 
 /* ------------------------------------------------------------------ scene */
+/** The canvas fills the stage (not the whole window); render at the stage's own aspect
+    so the first-person view is never stretched between the topbar and the dock. */
+function viewportSize() {
+  const w = stage ? stage.clientWidth : 0;
+  const h = stage ? stage.clientHeight : 0;
+  return { w: w || window.innerWidth || 1, h: h || window.innerHeight || 1 };
+}
 function initScene() {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -204,7 +223,8 @@ function initScene() {
   scene.background = sky;
   scene.fog = new THREE.Fog(sky, 16, 46);
 
-  camera = new THREE.PerspectiveCamera(72, window.innerWidth / Math.max(1, window.innerHeight), 0.05, 90);
+  const initial = viewportSize();
+  camera = new THREE.PerspectiveCamera(72, initial.w / initial.h, 0.05, 90);
   camera.rotation.order = 'YXZ';
   rig = new THREE.Group();
   scene.add(rig);
@@ -245,14 +265,17 @@ function initScene() {
   }
 
   window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(onResize).observe(stage);
   onResize();
 }
 
 function onResize() {
   if (!renderer) return;
-  camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  const { w, h } = viewportSize();
+  camera.aspect = w / Math.max(1, h);
   camera.updateProjectionMatrix();
-  if (!renderer.xr.isPresenting) renderer.setSize(window.innerWidth, window.innerHeight, false);
+  if (!renderer.xr.isPresenting) renderer.setSize(w, h, false);
 }
 
 function setupModel(gltf) {
@@ -276,15 +299,14 @@ function setupModel(gltf) {
   buildRings();
   ready = true;
   stage.dataset.ready = 'true';
+  stage.dataset.state = 'ready';
+  stage.setAttribute('aria-busy', 'false');
   loadingEl.classList.add('is-done');
   updateRoom(true); updateCompass();
+  onResize();
   window.__vr && (window.__vr.meshes = meshes);
-  // welcome overlay (dismissible instructions)
-  if (welcomeDialog && typeof welcomeDialog.showModal === 'function' && !introDismissed) {
-    try { welcomeDialog.showModal(); } catch (e) { /* ignore if already open */ }
-  } else {
-    canvas.focus({ preventScroll: true });
-  }
+  // The brief lives on the cover; entering goes straight to walking, with focus on the canvas.
+  canvas.focus({ preventScroll: true });
 }
 
 function setProgress(pct) {
@@ -295,20 +317,33 @@ function setProgress(pct) {
 }
 function showError(msg) {
   loadingFailed = true;
+  stage.dataset.state = 'error';
+  stage.setAttribute('aria-busy', 'false');
   loadingEl.classList.add('is-done');
   if (errorEl) { errorEl.hidden = false; const t = $('#vr-error-text'); if (t && msg) t.textContent = msg; }
+  const retry = $('#vr-retry-btn');
+  if (retry) { try { retry.focus({ preventScroll: true }); } catch (_) { /* ignore */ } }
 }
 function loadModel() {
-  errorEl.hidden = true; setProgress(0);
+  if (modelLoading || ready) return;
+  modelLoading = true;
+  if (errorEl) errorEl.hidden = true;
+  loadingEl.classList.remove('is-done');
+  stage.dataset.state = 'loading';
+  stage.setAttribute('aria-busy', 'true');
+  setProgress(0);
   const url = new URL('./assets/model/flat-plan.glb', window.location.href).href;
+  const FALLBACK_BYTES = 7716428;
   let loader;
-  try { loader = new GLTFLoader(); } catch (e) { showError('瀏覽器未能初始化 3D 載入器：' + (e.message || e)); return; }
+  try { loader = new GLTFLoader(); } catch (e) { modelLoading = false; showError('瀏覽器未能初始化 3D 載入器：' + (e.message || e)); return; }
   loader.load(url, (gltf) => {
+    modelLoading = false;
     try { setupModel(gltf); } catch (e) { console.error(e); showError('模型載入後處理失敗：' + (e.message || e)); }
   }, (evt) => {
     if (evt && evt.lengthComputable && evt.total) setProgress((evt.loaded / evt.total) * 100);
-    else if (evt && evt.loaded) setProgress(Math.min(95, evt.loaded / 6807560 * 100));
+    else if (evt && evt.loaded) setProgress(Math.min(95, evt.loaded / FALLBACK_BYTES * 100));
   }, (err) => {
+    modelLoading = false;
     console.error('GLB load failed', err);
     showError('未能讀取 assets/model/flat-plan.glb。請檢查網絡後重試；若你以 file:// 開啟，請改用本機 HTTP 伺服器或線上網址。');
   });
@@ -451,7 +486,6 @@ async function detectXR() {
 }
 async function enterVR() {
   if (!xr.supported || xr.active) return;
-  if (welcomeDialog && welcomeDialog.open) welcomeDialog.close();
   if (helpDialog && helpDialog.open) helpDialog.close();
   try {
     const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking'] });
@@ -479,6 +513,7 @@ function onSessionEnd() {
   camera.rotation.order = 'YXZ';
   if (xr.supported) setXrStatus('ready', 'VR 頭顯已就緒 · 點擊「進入 VR」');
   updateRoom(true); updateCompass();
+  onResize();
   setTimeout(() => canvas.focus({ preventScroll: true }), 60);
 }
 function onControllerSelect(event) {
@@ -563,26 +598,23 @@ function wireUi() {
   buildWaypointChips();
   initJoystick();
   const isTouch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;
-  if (isTouch) stage.classList.add('is-touch');
+  if (isTouch) { stage.classList.add('is-touch'); root.classList.add('vr-touch'); }
 
-  if (welcomeDialog) {
-    welcomeDialog.addEventListener('close', () => {
-      introDismissed = true;
-      const refocus = () => { if (!modalOpen()) canvas.focus({ preventScroll: true }); };
-      setTimeout(refocus, 0); setTimeout(refocus, 120); setTimeout(refocus, 320); setTimeout(refocus, 650);
-    });
-    // clicking the backdrop (outside the panel) also starts the walk
-    welcomeDialog.addEventListener('click', (e) => { if (e.target === welcomeDialog) welcomeDialog.close(); });
-  }
   if (helpDialog) {
     helpDialog.addEventListener('click', (e) => { if (e.target === helpDialog) helpDialog.close(); });
-    helpDialog.addEventListener('close', () => { canvas.focus({ preventScroll: true }); });
+    helpDialog.addEventListener('close', () => {
+      if (ready) canvas.focus({ preventScroll: true });
+      else if (stage.dataset.state === 'loading') loadingEl?.focus?.({ preventScroll: true });
+    });
   }
-  const openHelp = () => { if (ready && helpDialog && !helpDialog.open) helpDialog.showModal(); };
+  const openHelp = () => {
+    if (!helpDialog || helpDialog.open) return;
+    try { helpDialog.showModal(); } catch (_) { /* ignore if unavailable */ }
+  };
   $('#vr-help-btn')?.addEventListener('click', openHelp);
   $('#vr-reset-btn')?.addEventListener('click', () => teleport(WAYPOINTS[0], { animate: true }));
   $('#vr-help-reset')?.addEventListener('click', () => { if (helpDialog && helpDialog.open) helpDialog.close(); teleport(WAYPOINTS[0], { animate: true }); });
-  $('#vr-retry-btn')?.addEventListener('click', () => window.location.reload());
+  $('#vr-retry-btn')?.addEventListener('click', retryLoad);
   document.addEventListener('keydown', (e) => {
     if (e.key === '?' || e.key === 'h' || e.key === 'H') {
       if (modalOpen()) return;
@@ -593,6 +625,12 @@ function wireUi() {
 }
 function tagIsEditable(t) { const tag = (t && t.tagName || '').toLowerCase(); return tag === 'input' || tag === 'textarea' || tag === 'select'; }
 
+/** Retry in place after a GLB failure; reload only when the WebGL engine itself never started. */
+function retryLoad() {
+  if (!renderer || !engineStarted) { window.location.reload(); return; }
+  loadModel();
+}
+
 /* ------------------------------------------------------------------ boot */
 function boot() {
   wireUi();
@@ -601,6 +639,7 @@ function boot() {
     renderer.xr.addEventListener('sessionstart', onSessionStart);
     renderer.xr.addEventListener('sessionend', onSessionEnd);
     renderer.setAnimationLoop(frame);
+    engineStarted = true;
     loadModel();
     detectXR();
   } catch (e) {
@@ -613,19 +652,20 @@ function boot() {
       const room = ROOMS[getRoom(player.x, player.y)] || {};
       return {
         ready, room: getRoom(player.x, player.y), roomZh: room.zh, player: { x: +player.x.toFixed(3), y: +player.y.toFixed(3), yaw: +player.yaw.toFixed(3), pitch: +player.pitch.toFixed(3) },
-        camera: { x: +camera.position.x.toFixed(3), y: +camera.position.y.toFixed(3), z: +camera.position.z.toFixed(3) },
+        camera: camera ? { x: +camera.position.x.toFixed(3), y: +camera.position.y.toFixed(3), z: +camera.position.z.toFixed(3) } : null,
         bearing: +(((-player.yaw * 180 / Math.PI) % 360 + 360) % 360).toFixed(1),
         xr: { active: xr.active, supported: xr.supported, status: statusText ? statusText.textContent : '', state: statusText ? statusText.dataset.state : '' },
-        welcomeOpen: !!(welcomeDialog && welcomeDialog.open), helpOpen: !!(helpDialog && helpDialog.open),
+        welcomeOpen: false, helpOpen: !!(helpDialog && helpDialog.open),
         teleporting, keys: Array.from(keys), joy: { x: joy.x, y: joy.y, active: joy.active },
         rings: rings.length, isTouch: stage.classList.contains('is-touch'),
+        stageState: stage.dataset.state || '',
         renderer: renderer ? { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles } : null,
       };
     },
     teleport(id) { teleport(id, { animate: false }); },
     isFree, getRoom, waypoints: WAYPOINTS.map((w) => ({ id: w.id, x: w.x, y: w.y, yaw: w.yaw })),
     setLook(yaw, pitch = 0) { player.yaw = yaw; player.pitch = pitch; updateCompass(); },
-    openHelp() { if (ready && helpDialog && !helpDialog.open) helpDialog.showModal(); },
+    openHelp() { if (helpDialog && !helpDialog.open) helpDialog.showModal(); },
   };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
