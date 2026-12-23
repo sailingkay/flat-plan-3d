@@ -35,11 +35,11 @@
 ## 頁面
 | 檔案 | 內容 |
 |---|---|
-| `index.html` | 首頁：R4 hero／敍事＋**R4 主廁電動清洗坐廁 provision** section（id `r4`：新主衛渲染、E32／D4／BW-01／HOLD／預算）；**R3 精修（R4沿用）** section（id `r3`）：深綠 **「結構樓底 2,500 ≠ 完成假天花」三格天花分層帶**（A 浴室假天花 2,250／B AP 2,440 條件式／C FCU-01～04 2,030–2,330 逐機量障礙）＋3 張 R3 卡片（衣櫃 2,400＋裁切封板／書檯 962／E21 540；趟門 2,316、內嵌暗古銅凹槽拉手只凸約 4 mm；超矮床 +350／+1,420／≤120／890／340·≥320／1,080）＋12 格數字摘要＋HOLD 註記；R3 三視圖、海報、平面索引 SVG、流程、師傅圖則預覽、**05 原圖則 teaser**、免責、CTA。 |
+| `index.html` | **首頁（2026-12-23 清理為 evergreen 設計敘事）**：hero 只保留「由一張 2D 平面圖開始…」generic 設計引言（已移除R4升級/HOLD release-note 段落）；narrative 只講空間、材質與生活（已移除R1/R2/R3/R4沿革）；gallery 三視圖、海報、平面索引 SVG、流程、師傅圖則預覽、05原圖則teaser、免責、CTA。**已移除 `.r4-section`（#r4 owner-upgrade）、`.r3-section`（#r3天花分層）、`#r4-dialog` 及相關圖片引用**；版本沿革/下載集中於 `releases.html`，首頁只保留「06 更新紀錄」link、current R4 stamp及必要B-01/poster下載。 |
 | `3d.html` | three.js r187 互動 3D：R4 GLB 7.72 MB／2,074 網格／70 材質；圖層 64／48／1,584／378；69 個 R4 MEP 點位疊加（`?mep=`）；R3 精修 label、rail 說明與房間卡（客廳 2,400＋50–100 封板、次臥一 +350／890／+1,420／≤120／340／1,080、次臥二 2,400＋裁切封板／962／540／520／內嵌暗古銅凹槽拉手）。 |
 | `vr.html` | 第一身導覽＋WebXR-ready；R4 GLB、相同步行碰撞（衣櫃牆／趟門／上下格床／木梯 footprints 不變）；R3 welcome／note 更新（結構 2,500 為假設、浴室假天花 2,250 暫定、FCU 再降 30、床褥上限 ≤120 等）。 |
 | `drawings.html` | R4 師傅圖則庫：6 A3 PDF＋6 PNG＋合併 6 頁 PDF；**R3 精修 callout**（`#r3-review`，天花分層／人體工學／收口，下載 R3 檢討表 PDF＋PNG 燈箱）；E-01 電位、E-02 11 開關 Z1–Z11、S08 明裝定案 1,420、E21 540、D06 520；N-01 AP 2,440 條件式明裝；W-01 WM-01 換芯 NET 淨空／HOLD；A-01 FCU 2,030–2,330、FCU-03 南牆 1.36 m 沿用 R2 只降 30、逐機樑底淨空、ODU HOLD；V-01 EF 2,250、TG-03、聲學升級、Ø200／Ø150、WM 淨空；下載 R3 MEP JSON、R3 說明、R3 檢討表 PDF；R2 歷史連結保留。 |
-| `originals.html` | **05 原圖則 · 原始參考存檔**（2026-12-22 新增，第五個頂層頁；不屬現行 R4 設計、原件不變）：5 張第三方圖像卡＋全座 PDF 兩頁預覽＋原件燈箱；醒目 notice 已更新為 **「原圖 ≠ R3 設計圖 ≠ 施工圖」**、原裝兩房 vs 現行 R3（源自 R1→R2→R3 設計師新三房平面）；全文 current 連結指向 R3 說明／R3 檢討表／`drawings.html#r3-review`／`index.html#r3`。 |
+| `originals.html` | **05 原圖則 · 原始參考存檔**（2026-12-22 新增，第五個頂層頁；不屬現行 R4 設計、原件不變）：5 張第三方圖像卡＋全座 PDF 兩頁預覽＋原件燈箱；醒目 notice 已更新為 **「原圖 ≠ R3 設計圖 ≠ 施工圖」**、原裝兩房 vs 現行 R4（沿用設計師新三房平面）；現行 links 指向 R4 B-01／R4 notes／`drawings.html#r4-review`／`releases.html#r4`。 |
 | `releases.html` | **06 更新紀錄 · Release Notes & Revision Ledger**（2026-12-23 新增，第六個頂層選單；全站 header 6 項、footer 6 目的地）：hero現行R4＋「每一次修訂，都留下理由。」；設計修訂由新到舊 **R4 → R3 → R2 → R1 → R0**（日期、tags、改動、metrics、HOLD、下載）；網站熱修 **R3.1燈箱／R3.2 COMPLETE SET**；版本紀律。 |
 | `releases.css` | 06 更新紀錄頁專用樣式（深森綠＋金 hero、暖象牙紙 ledger、R4 terracotta accent、R3 teal、patch cards、6-width responsive）。 |
 | `404.html` | 自訂找不到頁面（導覽 6 項）；`favicon.svg`、`site.webmanifest`（R4 描述）。 |
@@ -69,7 +69,7 @@ site/  index.html·3d.html·vr.html·drawings.html·originals.html·releases.htm
 - 下載：`Sage-and-Oak_05_原圖則_參考包.zip`（1,867,812 bytes：6 原件＋網站版說明＋SHA256SUMS）；索引 JPG、預覽 PNG、SHA256SUMS 原樣可於 `assets/originals/` 取得。
 
 ## 已驗證（R4 最終一輪，headless Chrome + SwiftShader）
-- **`test_pages.cjs`：51/51 PASS（最終完整驗收）** — 首頁 R4 電動清洗坐廁 section／R4 主衛渲染／3卡＋預算；R3 精修內容保留為「R4 沿用」；gallery 01→top-dialog 1600×2160、02→south-dialog 1600×2016、下方→sheet-dialog 1400×990；drawings R4 B-01 callout／E32／D4／16 circuits／69點／BW-01／HOLD；COMPLETE SET band 6 actions全部在卡內；手機首頁／選單／無溢出；零 console/network errors。
+- **`test_pages.cjs`：51/51 PASS（2026-12-23 首頁清理後重跑）** — 首頁 evergreen 斷言：`#r4`／`#r3`／`.r4-section`／`.r3-section`／`#r4-dialog`／`.r4-card`／`.r3-facts` 全部不存在；hero／narrative 無 R1–R4沿革／E32／D4／BW-01／owner-upgrade字樣；release-note-only r3-bunk／r3-tatami／r3-door／r4-bidet／r4-b01 圖片不再被首頁引用；hero/top/south/poster/detail/orig-index正常載入；保留 core facts 60.5 m²／2,074／69 MEP；gallery lightbox、COMPLETE SET 6 actions、drawings B-01、手機六項選單等原本全部檢查繼續通過。
 - **`test_3d.cjs`：32/32 PASS（最終單獨重跑）** — R4 GLB 2,074節點分層64/48/**1,584**/378；R4 badge／2,074／69個協調點位；主衛房卡電動清洗座蓋＋E32／D4／BW-01；R3上下格床／衣櫃／檯962文案保留；MEP chips power33／switch11／data9／water4／hvac6／airflow6＝69、`R4 · 69 點`；MEP overlay／top view；軟件測試 script 兩個舊期望（R4 version字串／法式用詞）已修正，R4功能無回歸。
 - **`test_vr_r4.cjs`（R4 port）：25/25 PASS** — 傳送、碰撞、WASD、E、拖曳、撞牆、1–9、R、XR降級；R4 GLB ready；並行高負載時曾見焦點時序 flake，單獨跑全過。
 - **`test_originals.cjs`：R4版保留原檔／燈箱／PDF／手機檢查；並行跑曾出現一次 lazy orig-index 900ms未趕上，單獨重跑結果見 `work/web/test_originals_r4_final.log`。`test_mobile_apps.cjs`：3D／VR R4；並行時 WebGL driver warning曾被誤計，單獨重跑見 `test_mobile_r4_final.log`。
@@ -88,3 +88,15 @@ site/  index.html·3d.html·vr.html·drawings.html·originals.html·releases.htm
 - **`releases.html`：** 內容由 root 撰寫，資料源自 `output/10_R3精修`、`11_R4`、R2/R3/R4 docs及網站 commit 歷史；不是新設計版本，現行仍 R4。
 - **`test_releases.cjs`：25/25 PASS** — 靜態檔、single h1/main、六項header current、footer6、ledger R4→R0順序、2 patch cards、R4/R3/R2/R1/R0內容、7下載200、anchor valid、reveal、6 widths no overflow/no collapsed desktop、mobile popover六項＋關閉、R4 entry/button fit390、七頁導航全部六項。全部截圖 `work/web/shots/releases-*.png`／`mobile-releases*.png`。
 - **舊測試更新：** `test_originals.cjs` 五→六項，**27/27 PASS**；`test_pages.cjs` 手機 menu六項，見 `work/web/test_pages_releases_nav.log`。
+
+
+## 首頁清理（2026-12-23 晚上）
+- 按業主指示「在『01 首頁』移除」：把 release-note 類內容由首頁完全移走，版本沿革集中於06：
+  - hero `.hero__desc` 還原為 generic 設計引言，不再講 R4 升級、E32／D4／BW-01或HOLD。
+  - narrative 重新寫成空間與材質故事，不再逐版講 R1／R2／R3／R4。
+  - 刪除整個 **R4 owner-upgrade section（#r4）**：主衛 render＋3卡＋預算 strip＋B-01 CTA。
+  - 刪除整個 **R3 精修 section（#r3）**：天花三格帶＋三張R3 render卡＋12 facts＋HOLD note。
+  - 刪除 `#r4-dialog` 及其圖片引用；gallery／poster／top／south／originals teaser／平面索引／流程／免責全部保留。
+  - gallery/still-band/pipeline/drawings preview文案改為 evergreen，只描述設計與交付，不再列版本修訂；頁腳仍保留06 link，current version stamp `R4`同必要下載保留。
+- 06更新紀錄仍完整保留所有被移走內容（R4升級、R3天花／床位、R2樓底、R1、R0及web patches）；`drawings.html`／`originals.html`／`releases.html` 原指 `index.html#r4` 的連結改指 `releases.html#r4`，無dead anchors。
+- 新增／更新 regression：`test_pages.cjs` 首頁 evergreen 檢查；`test_releases.cjs` 25/25（含R4→R1下載及anchor）；`test_originals.cjs` 27/27。首頁不再有R4/R3 release-note內容，但設計版本仍R4、3D／VR／documents不變。
