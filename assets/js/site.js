@@ -45,19 +45,33 @@
   /* ---------------- Drawings library: discipline filter ---------------- */
   const filterTabs = $$('.disc-tab[data-filter]');
   const discGroups = $$('.disc-group[data-disc]');
+  const cadBase = $('#cad-base');
   if (filterTabs.length && discGroups.length) {
     const statusEl = $('#filter-status');
+    const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollToFilterResult = (key) => {
+      const target = key === 'cad' ? cadBase : $('#library');
+      if (!target) return;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }));
+    };
     const applyFilter = (key, { updateHash = false } = {}) => {
       let shown = 0;
       filterTabs.forEach((tab) => tab.setAttribute('aria-pressed', tab.dataset.filter === key ? 'true' : 'false'));
       discGroups.forEach((group) => {
-        const show = key === 'all' || group.dataset.disc === key;
+        const show = key !== 'cad' && (key === 'all' || group.dataset.disc === key);
         group.hidden = !show;
         if (show) shown += Number(group.querySelectorAll('.sheet-card').length) || 1;
       });
+      // The original CAD base is a separate package above the register: it is its own filter,
+      // appears with 「全部圖則」, and is hidden while a specific engineering discipline is shown.
+      if (cadBase) cadBase.hidden = !(key === 'all' || key === 'cad');
       if (statusEl) {
-        const label = key === 'all' ? '全部' : (filterTabs.find((t) => t.dataset.filter === key)?.textContent || '').replace(/\s+/g, ' ').trim();
-        statusEl.textContent = `顯示${label}：${shown} 張圖則`;
+        if (key === 'cad') {
+          statusEl.textContent = '顯示原始整理底圖：1 個 DWG → FreeCAD 原始檔組合（PDF／DXF／FCStd）';
+        } else {
+          const label = key === 'all' ? '全部' : (filterTabs.find((t) => t.dataset.filter === key)?.textContent || '').replace(/\s+/g, ' ').trim();
+          statusEl.textContent = `顯示${label}：${shown} 張圖則`;
+        }
       }
       if (updateHash) {
         const url = new URL(window.location.href);
@@ -65,14 +79,20 @@
         history.replaceState(null, '', url);
       }
     };
-    filterTabs.forEach((tab) => tab.addEventListener('click', () => applyFilter(tab.dataset.filter, { updateHash: true })));
+    filterTabs.forEach((tab) => tab.addEventListener('click', () => {
+      const key = tab.dataset.filter;
+      applyFilter(key, { updateHash: true });
+      // The CAD package sits above this menu; bring it into view when it is selected.
+      if (key === 'cad') scrollToFilterResult(key);
+    }));
     const fromHash = () => {
-      const m = (location.hash || '').match(/^#disc-([enwav])$/i);
-      applyFilter(m ? m[1].toLowerCase() : 'all');
-      if (m) $('#library')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      const m = (location.hash || '').match(/^#disc-(cad|[enwav])$/i);
+      const key = m ? m[1].toLowerCase() : 'all';
+      applyFilter(key);
+      if (m) scrollToFilterResult(key);
     };
     window.addEventListener('hashchange', fromHash);
-    if (/^#disc-[enwav]$/i.test(location.hash || '')) fromHash();
+    if (/^#disc-(cad|[enwav])$/i.test(location.hash || '')) fromHash();
   }
 
   const drawingDialog = $('#drawing-dialog');

@@ -18,7 +18,7 @@
 }
 
 /* keep deep-linked sections tucked under the sticky topbar, not double-offset */
-#library, #r4-review, #history, #assumptions, .disc-group, .dw-hist { scroll-margin-top: 0; }
+#library, #cad-base, #r4-review, #history, #assumptions, .disc-group, .dw-hist { scroll-margin-top: 0; }
 
 /* ---------- shared little typographic pieces ---------- */
 .dw-kicker {
@@ -808,3 +808,14 @@
   .dw-cad__preview img { transition: none; }
   .dw-cad__preview:hover img { transform: none; }
 }
+
+/* ---------- filter menu: original CAD package ---------- */
+.disc-tab--cad { border-color: rgba(128, 82, 43, 0.44); }
+.disc-tab--cad:hover { border-color: var(--oak-bright); background: #fbf7ee; }
+.disc-tab .disc-tab__letter--cad {
+  width: auto; min-width: 2.28rem; padding-inline: 0.32rem;
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.015em;
+  background: var(--eucalyptus); color: var(--pine);
+}
+.disc-tab--cad[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: var(--on-dark); }
+.disc-tab--cad[aria-pressed="true"] .disc-tab__letter--cad { background: var(--honey); color: var(--pine-deep); }
