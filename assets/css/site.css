@@ -116,9 +116,9 @@ p { text-wrap: pretty; }
 /* ---------- mobile bottom dock ---------- */
 .dock {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
   min-height: calc(var(--dock-h) + var(--safe-bottom));
-  padding: 0.3rem max(0.22rem, env(safe-area-inset-left, 0px)) calc(0.3rem + var(--safe-bottom)) max(0.22rem, env(safe-area-inset-right, 0px));
+  padding: 0.3rem max(0.12rem, env(safe-area-inset-left, 0px)) calc(0.3rem + var(--safe-bottom)) max(0.12rem, env(safe-area-inset-right, 0px));
   background: rgba(252, 251, 246, 0.96);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
